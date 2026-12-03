@@ -1,0 +1,48 @@
+---
+import { BOOK_HREF } from '../../config/site';
+
+/** Dismissible announcement bar. Hidden for the rest of the session once closed. */
+interface Props { message?: string; linkLabel?: string; href?: string }
+const {
+  message = 'Now accepting new patients',
+  linkLabel = 'Book a first visit',
+  href = BOOK_HREF,
+} = Astro.props;
+---
+<div id="announcement" class="bg-primary text-on-dark" data-on-dark hidden={false}>
+  <div class="container-site flex items-center justify-center gap-3 py-2 text-small">
+    <span class="flex items-center gap-2 text-center">
+      <span class="size-1.5 shrink-0 rounded-pill bg-on-dark/70" aria-hidden="true"></span>
+      {message}
+    </span>
+    <a href={href} class="hidden shrink-0 underline underline-offset-4 hover:no-underline sm:inline">
+      {linkLabel}
+    </a>
+    <button
+      type="button"
+      id="announcement-close"
+      class="ml-auto grid size-11 shrink-0 place-items-center rounded-pill hover:bg-on-dark/10 sm:ml-0"
+      aria-label="Dismiss announcement"
+    >
+      <svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M5 5l10 10M15 5L5 15" />
+      </svg>
+    </button>
+  </div>
+</div>
+
+<script>
+  const bar = document.getElementById('announcement');
+  const close = document.getElementById('announcement-close');
+  const KEY = 'hd-announcement-dismissed';
+
+  // Storage can throw in private mode — the bar must still work without it.
+  try {
+    if (sessionStorage.getItem(KEY) === '1') bar?.setAttribute('hidden', '');
+  } catch {}
+
+  close?.addEventListener('click', () => {
+    bar?.setAttribute('hidden', '');
+    try { sessionStorage.setItem(KEY, '1'); } catch {}
+  });
+</script>

@@ -1,0 +1,7 @@
+---
+import { integrations } from '../../config/integrations';
+const { analytics } = integrations;
+---
+{analytics.enabled && (
+  <script is:inline defer src={`${analytics.url}/script.js`} data-website-id={analytics.siteId}></script>
+)}

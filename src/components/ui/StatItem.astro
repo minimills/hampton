@@ -1,0 +1,22 @@
+---
+/** One figure in a metrics row. */
+interface Props {
+  value: string;
+  label: string;
+  note?: string;
+  tone?: 'default' | 'on-dark';
+}
+const { value, label, note, tone = 'default' } = Astro.props;
+---
+<div>
+  <p
+    class={`font-display text-display md:text-display-lg ${
+      tone === 'on-dark' ? 'text-on-dark' : 'text-primary'
+    }`}
+    style="font-variation-settings:'SOFT' 30,'WONK' 0"
+  >{value}</p>
+  <p class={`mt-2 text-body font-medium ${tone === 'on-dark' ? 'text-on-dark' : 'text-text'}`}>{label}</p>
+  {note && (
+    <p class={`mt-1 text-small ${tone === 'on-dark' ? 'text-on-dark/70' : 'text-text-muted'}`}>{note}</p>
+  )}
+</div>

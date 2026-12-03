@@ -1,0 +1,66 @@
+---
+import { NAV, SITE, BOOK_HREF } from '../../config/site';
+import Button from '../ui/Button.astro';
+---
+<div
+  id="mobile-menu"
+  class="fixed inset-0 z-[70] hidden bg-bg lg:hidden"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Site menu"
+>
+  <div class="flex h-full flex-col">
+    <div class="container-site flex h-16 shrink-0 items-center justify-between border-b border-border">
+      <span class="font-display text-h3 font-semibold text-primary">{SITE.name}</span>
+      <button
+        type="button"
+        id="mobile-menu-close"
+        class="-mr-2 grid size-11 place-items-center rounded-pill hover:bg-primary-soft"
+        aria-label="Close menu"
+      >
+        <svg class="size-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M5 5l10 10M15 5L5 15" />
+        </svg>
+      </button>
+    </div>
+
+    <nav class="container-site flex-1 overflow-y-auto py-4" aria-label="Mobile">
+      <ul class="flex flex-col">
+        {NAV.map((item) => (
+          <li class="border-b border-border">
+            {item.children ? (
+              <details class="group">
+                <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between py-2 text-h4 font-medium marker:hidden">
+                  {item.label}
+                  <svg class="size-5 transition-transform duration-[--duration-micro] group-open:rotate-180" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 7.5 10 12.5 15 7.5" />
+                  </svg>
+                </summary>
+                <ul class="pb-3">
+                  {item.children.map((child) => (
+                    <li>
+                      <a href={child.href} class="flex min-h-11 items-center py-1 text-body text-text-muted hover:text-primary">
+                        {child.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            ) : (
+              <a href={item.href} class="flex min-h-14 items-center py-2 text-h4 font-medium hover:text-primary">
+                {item.label}
+              </a>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="container-site shrink-0 border-t border-border py-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+      <div class="flex gap-3">
+        <Button href={SITE.phoneHref} variant="secondary" size="lg" class="flex-1">Call us</Button>
+        <Button href={BOOK_HREF} size="lg" class="flex-1">Book a visit</Button>
+      </div>
+    </div>
+  </div>
+</div>

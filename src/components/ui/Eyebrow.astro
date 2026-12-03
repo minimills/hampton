@@ -1,0 +1,11 @@
+---
+/** Small uppercase label above a heading. */
+interface Props { class?: string; tone?: 'primary' | 'muted' | 'on-dark' }
+const { class: className = '', tone = 'primary' } = Astro.props;
+const tones = {
+  primary: 'text-primary',
+  muted: 'text-text-muted',
+  'on-dark': 'text-on-dark/70',
+};
+---
+<p class={`text-eyebrow md:text-eyebrow-lg uppercase ${tones[tone]} ${className}`}><slot /></p>

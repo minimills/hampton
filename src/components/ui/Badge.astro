@@ -1,0 +1,36 @@
+---
+/**
+ * Badge. `check` shows the sage trust tick (CLAUDE.md §4.1 — sage is for
+ * trust marks and checkmarks, not body text).
+ */
+interface Props {
+  variant?: 'soft' | 'check' | 'on-dark';
+  class?: string;
+}
+const { variant = 'soft', class: className = '' } = Astro.props;
+
+const variants = {
+  soft: 'bg-primary-soft text-primary',
+  check: 'bg-surface text-text border border-border',
+  'on-dark': 'bg-on-dark/12 text-on-dark',
+};
+---
+<span
+  class={`inline-flex items-center gap-2 rounded-pill px-3 py-1.5 text-small font-medium ${variants[variant]} ${className}`}
+>
+  {variant === 'check' && (
+    <svg
+      class="size-4 shrink-0 text-accent"
+      viewBox="0 0 20 20"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.25"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M4 10.5 8 14.5 16 5.5" />
+    </svg>
+  )}
+  <slot />
+</span>

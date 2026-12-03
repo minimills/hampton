@@ -331,3 +331,25 @@ hampton/
 8. Every integration must degrade gracefully; the site must build with all of them off.
 9. No booking page or `/book` route until that step is explicitly started.
 10. Run `npm run build` before claiming anything is done, and report failures honestly.
+
+---
+
+## 11. Build log
+
+**Foundation (complete):** Astro 7 + Tailwind 4 (`@tailwindcss/vite`, CSS-first `@theme`),
+TypeScript strict, `@astrojs/sitemap`. Tokens live in `src/styles/tokens.css`; every
+colour, type step, radius, shadow and motion value is a named Tailwind utility
+(`bg-primary`, `text-h2-lg`, `rounded-band`, `shadow-float`, …).
+
+Built: `BaseLayout` (SEO/OG/canonical/favicon), `PageLayout`, announcement bar,
+sticky header with keyboard-accessible dropdowns, full-screen mobile menu with focus
+trap, sticky mobile Call/Book bar, burgundy footer, and `ui/` primitives — Button,
+Section, Card, Badge, StatItem, SplitSection, LogoLoop, CtaBand, Container, Eyebrow.
+`/styleguide` reviews them all and is excluded from the sitemap, robots and Pagefind.
+
+**Checks that must keep passing:** `npm run build`, `npm run check` (0 errors),
+no console errors, no horizontal scroll at 375/768/1024/1440, and the contrast table
+in §4.8. Note TypeScript is pinned to v5 — `astro check` does not support TS 7 yet.
+
+**Not built yet:** home page sections 3–13 from §2, all inner pages, content
+collections, and the integration components beyond Analytics and StatusBadge.

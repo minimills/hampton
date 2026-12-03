@@ -1,0 +1,41 @@
+---
+/**
+ * A page band. `bg-alt` and `dark` bands get the signature 48px rounded top
+ * corners and sit slightly over the band above (CLAUDE.md §1).
+ */
+interface Props {
+  variant?: 'bg' | 'bg-alt' | 'surface' | 'dark';
+  rounded?: boolean;
+  id?: string;
+  class?: string;
+  labelledby?: string;
+}
+
+const {
+  variant = 'bg',
+  rounded,
+  id,
+  class: className = '',
+  labelledby,
+} = Astro.props;
+
+const backgrounds = {
+  bg: 'bg-bg text-text',
+  'bg-alt': 'bg-bg-alt text-text',
+  surface: 'bg-surface text-text',
+  dark: 'bg-dark-bg text-on-dark',
+};
+
+// Alternating and dark bands round their top corners by default.
+const isRounded = rounded ?? (variant === 'bg-alt' || variant === 'dark');
+const roundedCls = isRounded ? 'rounded-t-band -mt-6 relative z-[1]' : '';
+const onDark = variant === 'dark';
+---
+<section
+  id={id}
+  aria-labelledby={labelledby}
+  data-on-dark={onDark ? '' : undefined}
+  class={`${backgrounds[variant]} ${roundedCls} py-16 md:pt-20 md:pb-30 ${className}`}
+>
+  <div class="container-site"><slot /></div>
+</section>
