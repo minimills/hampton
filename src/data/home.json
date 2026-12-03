@@ -5,61 +5,208 @@
     "body": "Unhurried appointments, plain explanations and written costs before anything starts — from routine check-ups to same-day emergencies.",
     "primaryCta": "Book a visit",
     "secondaryCta": "Call",
-    "visitCard": { "when": "Tuesday, 10:40", "detail": "Check-up & hygiene · 45 min" },
-    "billingCard": { "title": "Direct billing", "body": "We bill your plan, you pay the difference." }
+    "visitCard": {
+      "when": "Tuesday, 10:40",
+      "detail": "Check-up & hygiene · 45 min"
+    },
+    "billingCard": {
+      "title": "Direct billing",
+      "body": "We bill your plan, you pay the difference."
+    },
+    "image": "/src/assets/uploads/hero-background.jpg",
+    "imageAlt": ""
   },
   "showPhotoTestimonial": true,
   "directBillLabel": "Plans we direct-bill",
-  "directBillPlans": ["Denplan", "Bupa Dental", "Simplyhealth", "Cigna", "AXA Health", "Vitality", "WPA", "Aviva"],
-  "processEyebrow": "How it works",
-  "processTitle": "Three steps, no surprises",
-  "processSteps": [
-    { "title": "Book", "body": "Pick a time online or call the practice. Tell us what is bothering you and we will allow the right amount of time." },
-    { "title": "Visit", "body": "A full examination, a clear explanation of what we find, and written costs before any treatment starts." },
-    { "title": "Follow-up care", "body": "We agree a plan at your pace, book what you need, and send a reminder when your next check-up is due." }
+  "directBillPlans": [
+    "Denplan",
+    "Bupa Dental",
+    "Simplyhealth",
+    "Cigna",
+    "AXA Health",
+    "Vitality",
+    "WPA",
+    "Aviva"
   ],
-  "bentoEyebrow": "Around your life",
-  "bentoTitle": "Care that fits your life",
-  "bentoBody": "Dentistry should not mean taking a day off work or waiting a fortnight in pain.",
-  "bentoTiles": [
-    { "title": "Evening appointments", "body": "Late clinics on Tuesdays and Thursdays, so dentistry fits around work rather than the other way round.", "featured": true },
-    { "title": "Same-day emergencies", "body": "Keep slots free every day for pain and breakages.", "featured": false },
-    { "title": "Anxiety-friendly care", "body": "Longer appointments, clear signals, and no pressure to continue.", "featured": false },
-    { "title": "Family appointments", "body": "Book the whole family back to back in a single trip.", "featured": false }
-  ],
+  "process": {
+    "eyebrow": "How it works",
+    "title": "Three steps, no surprises",
+    "steps": [
+      {
+        "title": "Book",
+        "body": "Pick a time online or call the practice. Tell us what is bothering you and we will allow the right amount of time."
+      },
+      {
+        "title": "Visit",
+        "body": "A full examination, a clear explanation of what we find, and written costs before any treatment starts."
+      },
+      {
+        "title": "Follow-up care",
+        "body": "We agree a plan at your pace, book what you need, and send a reminder when your next check-up is due."
+      }
+    ],
+    "ctaLabel": "Book your first visit",
+    "image": "/src/assets/uploads/process.jpg",
+    "imageAlt": "Placeholder: the welcome desk at the practice"
+  },
+  "splitOne": {
+    "eyebrow": "Everyday care",
+    "title": "Check-ups that keep problems small",
+    "body": "A thorough examination, a hygiene appointment that actually fits in the diary, and honest advice about what can wait and what cannot.",
+    "badges": [
+      "Written costs up front",
+      "Reminders before every visit"
+    ],
+    "ctaLabel": "Check-ups & hygiene",
+    "ctaHref": "/services/check-ups-and-hygiene",
+    "image": "/src/assets/uploads/service-hygiene.jpg",
+    "imageAlt": "Placeholder: a hygiene appointment in progress"
+  },
+  "splitTwo": {
+    "eyebrow": "Looking ahead",
+    "title": "Straightening and cosmetic work",
+    "body": "Invisalign, whitening, veneers and bonding — planned slowly, with a clear picture of the result and the cost before you decide anything.",
+    "ctaLabel": "Cosmetic dentistry",
+    "ctaHref": "/services/cosmetic-dentistry",
+    "images": [
+      {
+        "image": "/src/assets/uploads/detail-1.jpg",
+        "imageAlt": "Placeholder: a treatment room"
+      },
+      {
+        "image": "/src/assets/uploads/detail-2.jpg",
+        "imageAlt": "Placeholder: the waiting area"
+      },
+      {
+        "image": "/src/assets/uploads/detail-3.jpg",
+        "imageAlt": "Placeholder: the team at work"
+      }
+    ]
+  },
+  "bento": {
+    "eyebrow": "Around your life",
+    "title": "Care that fits your life",
+    "body": "Dentistry should not mean taking a day off work or waiting a fortnight in pain.",
+    "tiles": [
+      {
+        "title": "Evening appointments",
+        "body": "Late clinics on Tuesdays and Thursdays, so dentistry fits around work rather than the other way round.",
+        "featured": true
+      },
+      {
+        "title": "Same-day emergencies",
+        "body": "Keep slots free every day for pain and breakages.",
+        "featured": false
+      },
+      {
+        "title": "Anxiety-friendly care",
+        "body": "Longer appointments, clear signals, and no pressure to continue.",
+        "featured": false
+      },
+      {
+        "title": "Family appointments",
+        "body": "Book the whole family back to back in a single trip.",
+        "featured": false
+      }
+    ],
+    "featuredImage": "/src/assets/uploads/bento-feature.jpg",
+    "featuredImageAlt": "Placeholder: an evening appointment at the practice"
+  },
   "metrics": [
-    { "value": "", "label": "Years caring for Hampton", "note": "TODO(content): confirm the year the practice opened" },
-    { "value": "", "label": "Registered patients", "note": "TODO(content): confirm the current patient list size" },
-    { "value": "", "label": "Average patient rating", "note": "TODO(content): confirm from the live review platform" }
+    {
+      "value": "",
+      "label": "Years caring for Hampton",
+      "note": "TODO(content): confirm the year the practice opened"
+    },
+    {
+      "value": "",
+      "label": "Registered patients",
+      "note": "TODO(content): confirm the current patient list size"
+    },
+    {
+      "value": "",
+      "label": "Average patient rating",
+      "note": "TODO(content): confirm from the live review platform"
+    }
   ],
   "testimonial": {
     "quote": "I had put off going to a dentist for years. They explained everything before touching anything, and I left with a plan I actually understood.",
     "name": "TODO(content): patient name",
     "context": "TODO(content): patient context",
     "ctaLabel": "Read patient stories",
-    "ctaHref": "/about"
+    "ctaHref": "/about",
+    "image": "/src/assets/uploads/testimonial.jpg",
+    "imageAlt": ""
   },
   "audienceEyebrow": "Who we look after",
   "audienceTitle": "Care shaped around who you are",
   "audiences": [
-    { "title": "Families", "body": "One trip, appointments back to back.", "href": "/services", "icon": "family" },
-    { "title": "Kids", "body": "Gentle first visits that build good habits.", "href": "/services", "icon": "kids" },
-    { "title": "Seniors", "body": "Dentures, implants and comfortable care.", "href": "/services", "icon": "seniors" },
-    { "title": "Nervous patients", "body": "Unhurried appointments, no pressure.", "href": "/services", "icon": "calm" }
+    {
+      "title": "Families",
+      "body": "One trip, appointments back to back.",
+      "href": "/services",
+      "icon": "family"
+    },
+    {
+      "title": "Kids",
+      "body": "Gentle first visits that build good habits.",
+      "href": "/services",
+      "icon": "kids"
+    },
+    {
+      "title": "Seniors",
+      "body": "Dentures, implants and comfortable care.",
+      "href": "/services",
+      "icon": "seniors"
+    },
+    {
+      "title": "Nervous patients",
+      "body": "Unhurried appointments, no pressure.",
+      "href": "/services",
+      "icon": "calm"
+    }
   ],
   "audiencesWide": [
-    { "title": "New patients", "body": "What to expect at your first visit, and what it costs.", "href": "/new-patients", "icon": "new" },
-    { "title": "Emergencies", "body": "In pain today? Call us and we will find you a slot.", "href": "/emergency", "icon": "emergency" }
+    {
+      "title": "New patients",
+      "body": "What to expect at your first visit, and what it costs.",
+      "href": "/new-patients",
+      "icon": "new"
+    },
+    {
+      "title": "Emergencies",
+      "body": "In pain today? Call us and we will find you a slot.",
+      "href": "/emergency",
+      "icon": "emergency"
+    }
   ],
   "firstVisitTitle": "What's included in your first visit",
   "firstVisitBody": "One appointment, one clear price. Nothing starts before you have seen the costs.",
   "firstVisitRows": [
-    { "item": "A full dental examination", "detail": "Teeth, gums, bite and jaw joints" },
-    { "item": "Oral cancer screening", "detail": "Soft-tissue check at every examination" },
-    { "item": "X-rays where they are needed", "detail": "Only when they change what we would do" },
-    { "item": "A written treatment plan", "detail": "With costs, before anything begins" },
-    { "item": "Time to ask questions", "detail": "Appointments are not rushed" },
-    { "item": "Direct billing to your plan", "detail": "Where your insurer supports it" }
+    {
+      "item": "A full dental examination",
+      "detail": "Teeth, gums, bite and jaw joints"
+    },
+    {
+      "item": "Oral cancer screening",
+      "detail": "Soft-tissue check at every examination"
+    },
+    {
+      "item": "X-rays where they are needed",
+      "detail": "Only when they change what we would do"
+    },
+    {
+      "item": "A written treatment plan",
+      "detail": "With costs, before anything begins"
+    },
+    {
+      "item": "Time to ask questions",
+      "detail": "Appointments are not rushed"
+    },
+    {
+      "item": "Direct billing to your plan",
+      "detail": "Where your insurer supports it"
+    }
   ],
   "ctaEyebrow": "Get started",
   "ctaTitle": "Ready when you are.",

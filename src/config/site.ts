@@ -1,12 +1,13 @@
 /**
- * Clinic details and navigation.
+ * Clinic details, navigation and shared page copy.
  *
- * The editable values live in `src/data/site.json` so they can be changed in
- * Pages CMS without touching code. This file only adds types and the derived
- * values (tel: link) plus the navigation structure, which maps to real routes
- * and so stays in code.
+ * Every value comes from `src/data/site.json`, which is edited in Pages CMS.
+ * This file adds types and the one derived value (the tel: link).
  */
 import siteData from '../data/site.json';
+
+export type NavChild = { label: string; href: string; description?: string };
+export type NavItem = { label: string; href: string; children?: NavChild[] };
 
 export const SITE = {
   ...siteData,
@@ -17,68 +18,11 @@ export const SITE = {
 /** Where "Book a visit" points until the booking step is built (CLAUDE.md §0). */
 export const BOOK_HREF = '/contact';
 
-export type NavChild = { label: string; href: string; description?: string };
-export type NavItem = { label: string; href: string; children?: NavChild[] };
+/** A dropdown is rendered only when the item actually has children. */
+export const NAV: NavItem[] = siteData.nav.map((item) => ({
+  label: item.label,
+  href: item.href,
+  children: item.children && item.children.length > 0 ? item.children : undefined,
+}));
 
-export const NAV: NavItem[] = [
-  {
-    label: 'Services',
-    href: '/services',
-    children: [
-      { label: 'Check-ups & Hygiene', href: '/services/check-ups-and-hygiene', description: 'Routine care that keeps problems small.' },
-      { label: 'Cosmetic Dentistry', href: '/services/cosmetic-dentistry', description: 'Whitening, veneers and bonding.' },
-      { label: 'Invisalign & Braces', href: '/services/invisalign-and-braces', description: 'Straightening for adults and teens.' },
-      { label: 'Dental Implants', href: '/services/dental-implants', description: 'Replacing missing teeth for good.' },
-      { label: 'Emergency Care', href: '/emergency', description: 'Same-day relief when it hurts.' },
-      { label: 'View all services', href: '/services' },
-    ],
-  },
-  {
-    label: 'Patients',
-    href: '/new-patients',
-    children: [
-      { label: 'New Patients', href: '/new-patients', description: 'What your first visit looks like.' },
-      { label: 'Insurance & Billing', href: '/insurance', description: 'Plans we accept and what things cost.' },
-      { label: 'FAQ', href: '/faq', description: 'Answers to the usual questions.' },
-    ],
-  },
-  {
-    label: 'About',
-    href: '/about',
-    children: [
-      { label: 'About the practice', href: '/about', description: 'Who we are and how we work.' },
-      { label: 'Our Team', href: '/team', description: 'Meet the dentists and hygienists.' },
-    ],
-  },
-  { label: 'Contact', href: '/contact' },
-];
-
-export const FOOTER_COLUMNS = [
-  {
-    title: 'Services',
-    links: [
-      { label: 'Check-ups & Hygiene', href: '/services/check-ups-and-hygiene' },
-      { label: 'Cosmetic Dentistry', href: '/services/cosmetic-dentistry' },
-      { label: 'Invisalign & Braces', href: '/services/invisalign-and-braces' },
-      { label: 'Dental Implants', href: '/services/dental-implants' },
-      { label: 'All services', href: '/services' },
-    ],
-  },
-  {
-    title: 'Patients',
-    links: [
-      { label: 'New Patients', href: '/new-patients' },
-      { label: 'Insurance & Billing', href: '/insurance' },
-      { label: 'Emergency Care', href: '/emergency' },
-      { label: 'FAQ', href: '/faq' },
-    ],
-  },
-  {
-    title: 'Clinic',
-    links: [
-      { label: 'About', href: '/about' },
-      { label: 'Our Team', href: '/team' },
-      { label: 'Search', href: '/search' },
-    ],
-  },
-] as const;
+export const FOOTER_COLUMNS = siteData.footerColumns;

@@ -3,17 +3,17 @@ import PageLayout from '../layouts/PageLayout.astro';
 import Section from '../components/ui/Section.astro';
 import Button from '../components/ui/Button.astro';
 import { SITE, BOOK_HREF } from '../config/site';
+
+const copy = SITE.notFound;
 ---
 <PageLayout title="Page not found" noindex>
   <Section variant="bg" labelledby="nf-title" class="py-24 md:py-32">
-    <p class="text-eyebrow md:text-eyebrow-lg uppercase text-text-muted">Error 404</p>
-    <h1 id="nf-title" class="mt-3 text-h1 md:text-h1-lg">We couldn't find that page.</h1>
-    <p class="mt-4 max-w-prose text-body-lg text-text-muted">
-      It may have moved. Try the main menu, or get in touch and we'll point you the right way.
-    </p>
+    <p class="text-eyebrow md:text-eyebrow-lg uppercase text-text-muted">{copy.eyebrow}</p>
+    <h1 id="nf-title" class="mt-3 text-h1 md:text-h1-lg">{copy.title}</h1>
+    <p class="mt-4 max-w-prose text-body-lg text-text-muted">{copy.body}</p>
     <div class="mt-8 flex flex-wrap gap-3">
-      <Button href="/">Back to home</Button>
-      <Button href={BOOK_HREF} variant="secondary">Contact the practice</Button>
+      <Button href="/">{copy.homeLabel}</Button>
+      <Button href={BOOK_HREF} variant="secondary">{copy.contactLabel}</Button>
       <Button href={SITE.phoneHref} variant="ghost">{SITE.phone}</Button>
     </div>
   </Section>
