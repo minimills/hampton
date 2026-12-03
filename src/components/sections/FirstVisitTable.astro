@@ -1,15 +1,13 @@
 ---
 import Section from '../ui/Section.astro';
 import Button from '../ui/Button.astro';
-import { FIRST_VISIT_ROWS } from '../../config/home';
+import { FIRST_VISIT_ROWS, HOME } from '../../config/home';
 import { BOOK_HREF } from '../../config/site';
 ---
 <Section variant="bg" labelledby="included-title">
   <div class="mx-auto max-w-3xl text-center">
-    <h2 id="included-title" class="text-h2 md:text-h2-lg">What's included in your first visit</h2>
-    <p class="mt-4 text-body-lg md:text-body-lg-dt text-text-muted">
-      One appointment, one clear price. Nothing starts before you have seen the costs.
-    </p>
+    <h2 id="included-title" class="text-h2 md:text-h2-lg">{HOME.firstVisitTitle}</h2>
+    <p class="mt-4 text-body-lg md:text-body-lg-dt text-text-muted">{HOME.firstVisitBody}</p>
   </div>
 
   <div class="reveal mx-auto mt-12 max-w-3xl overflow-hidden rounded-card border border-border bg-surface">

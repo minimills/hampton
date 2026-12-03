@@ -10,13 +10,13 @@ import BentoGrid from '../components/sections/BentoGrid.astro';
 import PhotoTestimonial from '../components/sections/PhotoTestimonial.astro';
 import AudienceGrid from '../components/sections/AudienceGrid.astro';
 import FirstVisitTable from '../components/sections/FirstVisitTable.astro';
-import { DIRECT_BILL_PLANS, HOME_FEATURES } from '../config/home';
+import { DIRECT_BILL_PLANS, HOME_FEATURES, HOME } from '../config/home';
 ---
 <PageLayout>
   <Hero />
 
   <Section variant="bg-alt" class="py-12 md:py-16">
-    <LogoLoop label="Plans we direct-bill" items={[...DIRECT_BILL_PLANS]} />
+    <LogoLoop label={HOME.directBillLabel} items={[...DIRECT_BILL_PLANS]} />
   </Section>
 
   <ProcessSteps />

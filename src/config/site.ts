@@ -1,35 +1,18 @@
 /**
  * Clinic details and navigation.
- * TODO(content): replace every value below with the real clinic details.
- * These are made-up placeholders so the site can be built and reviewed.
+ *
+ * The editable values live in `src/data/site.json` so they can be changed in
+ * Pages CMS without touching code. This file only adds types and the derived
+ * values (tel: link) plus the navigation structure, which maps to real routes
+ * and so stays in code.
  */
+import siteData from '../data/site.json';
 
 export const SITE = {
-  name: 'Hampton Dental',
-  tagline: 'Calm, careful dentistry in the heart of Hampton.',
-  description:
-    'A friendly dental practice offering check-ups, hygiene, cosmetic treatment, Invisalign and same-day emergency care. Now accepting new patients.',
-  url: 'https://hamptondental.example',
+  ...siteData,
   locale: 'en-GB',
-  phone: '01234 567 890',
-  phoneHref: 'tel:+441234567890',
-  email: 'hello@hamptondental.example',
-  address: {
-    line1: '14 Riverside Parade',
-    line2: 'Hampton',
-    postcode: 'TW12 2AB',
-  },
-  hours: [
-    { days: 'Monday – Thursday', time: '8:00 – 18:00' },
-    { days: 'Friday', time: '8:00 – 17:00' },
-    { days: 'Saturday', time: '9:00 – 13:00' },
-    { days: 'Sunday', time: 'Closed' },
-  ],
-  social: [
-    { label: 'Instagram', href: 'https://instagram.com/' },
-    { label: 'Facebook', href: 'https://facebook.com/' },
-  ],
-} as const;
+  phoneHref: `tel:${siteData.phoneDial}`,
+};
 
 /** Where "Book a visit" points until the booking step is built (CLAUDE.md §0). */
 export const BOOK_HREF = '/contact';
