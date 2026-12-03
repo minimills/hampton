@@ -1,0 +1,54 @@
+---
+import { Picture } from 'astro:assets';
+import Section from '../ui/Section.astro';
+import Eyebrow from '../ui/Eyebrow.astro';
+import StatItem from '../ui/StatItem.astro';
+import { BENTO_TILES, METRICS } from '../../config/home';
+import feature from '../../assets/placeholders/bento-feature.jpg';
+
+const [featured, ...rest] = BENTO_TILES;
+---
+<Section variant="dark" labelledby="bento-title">
+  <div class="max-w-2xl">
+    <Eyebrow tone="on-dark">Around your life</Eyebrow>
+    <h2 id="bento-title" class="mt-3 text-h2 md:text-h2-lg text-on-dark">Care that fits your life</h2>
+    <p class="mt-4 text-body-lg md:text-body-lg-dt text-on-dark/80">
+      Dentistry should not mean taking a day off work or waiting a fortnight in pain.
+    </p>
+  </div>
+
+  <!-- Bento: one large tile + three smaller -->
+  <div class="mt-12 grid gap-4 md:grid-cols-3 md:gap-5">
+    <article class="reveal md:col-span-2 md:row-span-2 overflow-hidden rounded-card border border-on-dark/12 bg-on-dark/[0.06]">
+      <Picture
+        src={feature}
+        alt="Placeholder: an evening appointment at the practice"
+        widths={[500, 800, 1000]}
+        sizes="(min-width: 768px) 640px, 90vw"
+        formats={['avif', 'webp']}
+        loading="lazy"
+        class="aspect-[16/9] w-full object-cover"
+      />
+      <div class="p-6 md:p-8">
+        <h3 class="text-h3 md:text-h3-lg text-on-dark">{featured.title}</h3>
+        <p class="mt-2 max-w-prose text-body text-on-dark/75">{featured.body}</p>
+      </div>
+    </article>
+
+    {rest.map((tile) => (
+      <article class="reveal rounded-card border border-on-dark/12 bg-on-dark/[0.06] p-6 md:p-7">
+        <h3 class="text-h3 text-on-dark">{tile.title}</h3>
+        <p class="mt-2 text-body text-on-dark/75">{tile.body}</p>
+      </article>
+    ))}
+  </div>
+
+  <!-- Metrics row on the same dark band -->
+  <div class="mt-14 border-t border-on-dark/15 pt-10 md:mt-20">
+    <div class="grid gap-10 sm:grid-cols-3">
+      {METRICS.map((m) => (
+        <StatItem tone="on-dark" value={m.value} label={m.label} note={m.note} />
+      ))}
+    </div>
+  </div>
+</Section>

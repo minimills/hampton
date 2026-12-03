@@ -1,0 +1,54 @@
+---
+import Section from '../ui/Section.astro';
+import Eyebrow from '../ui/Eyebrow.astro';
+import AudienceIcon from '../ui/AudienceIcon.astro';
+import { AUDIENCES, AUDIENCES_WIDE } from '../../config/home';
+
+const arrow = 'size-9 shrink-0 grid place-items-center rounded-pill border border-border text-primary transition-colors duration-[--duration-micro] group-hover:border-primary group-hover:bg-primary group-hover:text-on-dark';
+---
+<Section variant="bg-alt" labelledby="audience-title">
+  <Eyebrow>Who we look after</Eyebrow>
+  <h2 id="audience-title" class="mt-3 max-w-2xl text-h2 md:text-h2-lg">
+    Care shaped around who you are
+  </h2>
+
+  <ul class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    {AUDIENCES.map((a) => (
+      <li class="reveal">
+        <a href={a.href} class="group flex h-full flex-col rounded-card bg-surface p-6 shadow-subtle transition-[transform,box-shadow] duration-[--duration-standard] ease-[--ease-standard] hover:-translate-y-0.5 hover:shadow-card">
+          <AudienceIcon name={a.icon} class="text-primary" />
+          <h3 class="mt-5 text-h3">{a.title}</h3>
+          <p class="mt-2 text-body text-text-muted">{a.body}</p>
+          <span class="mt-auto flex justify-end pt-6">
+            <span class={arrow} aria-hidden="true">
+              <svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 10h12M11 5l5 5-5 5" />
+              </svg>
+            </span>
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  <ul class="mt-4 grid gap-4 md:grid-cols-2">
+    {AUDIENCES_WIDE.map((a) => (
+      <li class="reveal">
+        <a href={a.href} class="group flex h-full items-center justify-between gap-6 rounded-card bg-surface p-6 shadow-subtle transition-[transform,box-shadow] duration-[--duration-standard] ease-[--ease-standard] hover:-translate-y-0.5 hover:shadow-card">
+          <span class="flex items-start gap-4">
+            <AudienceIcon name={a.icon} class="mt-1 shrink-0 text-primary" />
+            <span>
+              <h3 class="text-h3">{a.title}</h3>
+              <p class="mt-1 text-body text-text-muted">{a.body}</p>
+            </span>
+          </span>
+          <span class={arrow} aria-hidden="true">
+            <svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 10h12M11 5l5 5-5 5" />
+            </svg>
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</Section>
