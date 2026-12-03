@@ -1,0 +1,156 @@
+---
+import { NAV, SITE, BOOK_HREF } from '../../config/site';
+import NavDropdown from './NavDropdown.astro';
+import MobileMenu from './MobileMenu.astro';
+import Button from '../ui/Button.astro';
+---
+<header
+  id="site-header"
+  class="sticky top-0 z-[60] bg-bg/90 backdrop-blur transition-shadow duration-[--duration-standard] ease-[--ease-standard]"
+>
+  <div class="container-site flex h-16 items-center justify-between gap-6 md:h-18">
+    <a href="/" class="font-display text-h3 font-semibold tracking-tight text-primary">
+      {SITE.name}
+    </a>
+
+    <nav class="hidden lg:block" aria-label="Primary">
+      <ul class="flex items-center gap-1">
+        {NAV.map((item) =>
+          item.children ? (
+            <NavDropdown item={item} />
+          ) : (
+            <li>
+              <a
+                href={item.href}
+                class="inline-flex h-11 items-center rounded-pill px-3 text-body font-medium text-text hover:text-primary"
+              >{item.label}</a>
+            </li>
+          ),
+        )}
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a
+        href={SITE.phoneHref}
+        class="hidden h-11 items-center rounded-pill px-3 text-body font-medium text-text hover:text-primary lg:inline-flex"
+      >{SITE.phone}</a>
+      <Button href={BOOK_HREF} class="hidden lg:inline-flex">Book a visit</Button>
+
+      <button
+        type="button"
+        id="mobile-menu-open"
+        class="-mr-2 grid size-11 place-items-center rounded-pill hover:bg-primary-soft lg:hidden"
+        aria-label="Open menu"
+        aria-controls="mobile-menu"
+        aria-expanded="false"
+      >
+        <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<MobileMenu />
+
+<script>
+  // --- Subtle shadow once the page is scrolled -----------------------------
+  const header = document.getElementById('site-header');
+  const onScroll = () => {
+    if (!header) return;
+    header.classList.toggle('shadow-header', window.scrollY > 8);
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // --- Desktop dropdowns ----------------------------------------------------
+  const dropdowns = Array.from(document.querySelectorAll<HTMLElement>('[data-nav-dd]'));
+
+  const setOpen = (dd: HTMLElement, open: boolean) => {
+    const trigger = dd.querySelector<HTMLButtonElement>('.nav-dd__trigger');
+    dd.toggleAttribute('data-open', open);
+    trigger?.setAttribute('aria-expanded', String(open));
+  };
+
+  const closeAll = (except?: HTMLElement) => {
+    dropdowns.forEach((dd) => dd !== except && setOpen(dd, false));
+  };
+
+  dropdowns.forEach((dd) => {
+    const trigger = dd.querySelector<HTMLButtonElement>('.nav-dd__trigger');
+
+    trigger?.addEventListener('click', () => {
+      const open = dd.hasAttribute('data-open');
+      closeAll(dd);
+      setOpen(dd, !open);
+    });
+
+    // Esc closes and returns focus to the trigger.
+    dd.addEventListener('keydown', (event) => {
+      if ((event as KeyboardEvent).key !== 'Escape') return;
+      setOpen(dd, false);
+      trigger?.focus();
+    });
+
+    // Tabbing out of the panel closes it.
+    dd.addEventListener('focusout', (event) => {
+      const next = (event as FocusEvent).relatedTarget as Node | null;
+      if (!next || !dd.contains(next)) setOpen(dd, false);
+    });
+  });
+
+  document.addEventListener('click', (event) => {
+    const target = event.target as Node;
+    if (!dropdowns.some((dd) => dd.contains(target))) closeAll();
+  });
+
+  // --- Mobile menu ----------------------------------------------------------
+  const menu = document.getElementById('mobile-menu');
+  const openBtn = document.getElementById('mobile-menu-open');
+  const closeBtn = document.getElementById('mobile-menu-close');
+
+  const focusables = () =>
+    Array.from(
+      menu?.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), summary, [tabindex]:not([tabindex="-1"])',
+      ) ?? [],
+    ).filter((el) => el.offsetParent !== null);
+
+  const openMenu = () => {
+    menu?.classList.remove('hidden');
+    openBtn?.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+    focusables()[0]?.focus();
+  };
+
+  const closeMenu = () => {
+    menu?.classList.add('hidden');
+    openBtn?.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+    openBtn?.focus();
+  };
+
+  openBtn?.addEventListener('click', openMenu);
+  closeBtn?.addEventListener('click', closeMenu);
+
+  menu?.addEventListener('keydown', (event) => {
+    const e = event as KeyboardEvent;
+    if (e.key === 'Escape') { closeMenu(); return; }
+    if (e.key !== 'Tab') return;
+
+    // Keep focus inside the dialog while it is open.
+    const items = focusables();
+    if (items.length === 0) return;
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  });
+</script>

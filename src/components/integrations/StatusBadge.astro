@@ -1,0 +1,10 @@
+---
+import { integrations } from '../../config/integrations';
+const { status } = integrations;
+---
+{status.enabled && (
+  <a href={status.url!} class="inline-flex min-h-11 items-center gap-2 hover:text-on-dark hover:underline underline-offset-4">
+    <span class="size-2 rounded-pill bg-accent" aria-hidden="true"></span>
+    System status
+  </a>
+)}

@@ -1,0 +1,24 @@
+---
+/** Surface card, 24px radius, soft shadow. */
+interface Props {
+  variant?: 'surface' | 'soft' | 'outline' | 'on-dark';
+  href?: string;
+  class?: string;
+}
+const { variant = 'surface', href, class: className = '' } = Astro.props;
+
+const variants = {
+  surface: 'bg-surface shadow-card',
+  soft: 'bg-primary-soft',
+  outline: 'bg-surface border border-border',
+  'on-dark': 'bg-on-dark/5 border border-on-dark/12 text-on-dark',
+};
+
+const interactive = href
+  ? 'block transition-[transform,box-shadow] duration-[--duration-standard] ease-[--ease-standard] hover:-translate-y-0.5 hover:shadow-float'
+  : '';
+
+const cls = `rounded-card p-6 md:p-8 ${variants[variant]} ${interactive} ${className}`;
+const Tag = href ? 'a' : 'div';
+---
+<Tag class={cls} {...(href ? { href } : {})}><slot /></Tag>

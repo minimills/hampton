@@ -1,0 +1,27 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import AnnouncementBar from '../components/nav/AnnouncementBar.astro';
+import Header from '../components/nav/Header.astro';
+import Footer from '../components/Footer.astro';
+import MobileCallBar from '../components/nav/MobileCallBar.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  noindex?: boolean;
+  /** Hide the sticky mobile Call/Book bar (e.g. on the contact page). */
+  hideCallBar?: boolean;
+}
+
+const { hideCallBar = false, ...meta } = Astro.props;
+---
+<BaseLayout {...meta}>
+  <AnnouncementBar />
+  <Header />
+  <main id="main">
+    <slot />
+  </main>
+  <Footer />
+  {!hideCallBar && <MobileCallBar />}
+</BaseLayout>

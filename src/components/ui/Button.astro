@@ -1,0 +1,48 @@
+---
+/**
+ * Button / link button. Pill shaped, min 44px tall (CLAUDE.md §4.7).
+ * Renders <a> when href is given, otherwise <button>.
+ */
+interface Props {
+  href?: string;
+  variant?: 'primary' | 'secondary' | 'ghost' | 'on-dark';
+  size?: 'md' | 'lg';
+  type?: 'button' | 'submit';
+  class?: string;
+  [key: string]: unknown;
+}
+
+const {
+  href,
+  variant = 'primary',
+  size = 'md',
+  type = 'button',
+  class: className = '',
+  ...rest
+} = Astro.props;
+
+const base =
+  'inline-flex items-center justify-center gap-2 rounded-pill font-medium ' +
+  'transition-[background-color,color,transform,border-color] duration-[--duration-micro] ' +
+  'ease-[--ease-standard] active:scale-[.98] cursor-pointer text-center';
+
+const sizes = {
+  md: 'min-h-11 px-5 text-body',       // 44px
+  lg: 'min-h-12 px-7 text-body-lg',    // 48px
+};
+
+const variants = {
+  primary: 'bg-primary text-on-dark hover:bg-primary-hover',
+  secondary: 'bg-surface text-text border border-border hover:border-primary hover:text-primary',
+  ghost: 'text-primary underline-offset-4 hover:underline px-2',
+  'on-dark': 'bg-on-dark text-primary hover:bg-primary-soft',
+};
+
+const cls = [base, sizes[size], variants[variant], className].join(' ');
+const Tag = href ? 'a' : 'button';
+---
+<Tag
+  class={cls}
+  {...(href ? { href } : { type })}
+  {...rest}
+><slot /></Tag>

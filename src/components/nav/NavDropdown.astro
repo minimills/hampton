@@ -1,0 +1,57 @@
+---
+import type { NavItem } from '../../config/site';
+
+/**
+ * Desktop nav dropdown. Opens on hover AND on click/Enter/Space, so hover is
+ * never the only way in. Esc closes and returns focus to the trigger.
+ */
+interface Props { item: NavItem }
+const { item } = Astro.props;
+const id = `dd-${item.label.toLowerCase()}`;
+---
+<li class="nav-dd relative" data-nav-dd>
+  <button
+    type="button"
+    class="nav-dd__trigger inline-flex h-11 items-center gap-1.5 rounded-pill px-3 text-body font-medium text-text hover:text-primary"
+    aria-expanded="false"
+    aria-controls={id}
+  >
+    {item.label}
+    <svg class="nav-dd__chev size-4 transition-transform duration-[--duration-micro]" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M5 7.5 10 12.5 15 7.5" />
+    </svg>
+  </button>
+
+  <div
+    id={id}
+    class="nav-dd__panel invisible absolute left-0 top-full z-50 w-80 translate-y-1 rounded-card bg-surface p-2 opacity-0 shadow-float transition-[opacity,transform,visibility] duration-[--duration-standard] ease-[--ease-standard]"
+  >
+    <ul class="flex flex-col">
+      {item.children?.map((child) => (
+        <li>
+          <a
+            href={child.href}
+            class="block rounded-sm px-4 py-3 hover:bg-primary-soft"
+          >
+            <span class="block text-body font-medium text-text">{child.label}</span>
+            {child.description && (
+              <span class="mt-0.5 block text-small text-text-muted">{child.description}</span>
+            )}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</li>
+
+<style>
+  .nav-dd__panel { visibility: hidden; }
+  .nav-dd[data-open] .nav-dd__panel,
+  .nav-dd:hover .nav-dd__panel,
+  .nav-dd:focus-within .nav-dd__panel {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0.25rem);
+  }
+  .nav-dd[data-open] .nav-dd__chev { transform: rotate(180deg); }
+</style>

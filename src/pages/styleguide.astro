@@ -1,0 +1,256 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import Section from '../components/ui/Section.astro';
+import Eyebrow from '../components/ui/Eyebrow.astro';
+import Button from '../components/ui/Button.astro';
+import Card from '../components/ui/Card.astro';
+import Badge from '../components/ui/Badge.astro';
+import StatItem from '../components/ui/StatItem.astro';
+import SplitSection from '../components/ui/SplitSection.astro';
+import LogoLoop from '../components/ui/LogoLoop.astro';
+import CtaBand from '../components/ui/CtaBand.astro';
+
+const colours = [
+  { name: 'primary', hex: '#672139', cls: 'bg-primary', on: 'text-on-dark' },
+  { name: 'primary-hover', hex: '#50182B', cls: 'bg-primary-hover', on: 'text-on-dark' },
+  { name: 'primary-soft', hex: '#F6ECEF', cls: 'bg-primary-soft', on: 'text-text' },
+  { name: 'accent (sage)', hex: '#3E6B5C', cls: 'bg-accent', on: 'text-on-dark' },
+  { name: 'bg', hex: '#FAF7F2', cls: 'bg-bg', on: 'text-text' },
+  { name: 'surface', hex: '#FFFFFF', cls: 'bg-surface', on: 'text-text' },
+  { name: 'bg-alt', hex: '#F2ECE6', cls: 'bg-bg-alt', on: 'text-text' },
+  { name: 'border (decorative)', hex: '#E4DBD3', cls: 'bg-border', on: 'text-text' },
+  { name: 'input-border', hex: '#5E5256', cls: 'bg-input-border', on: 'text-on-dark' },
+  { name: 'text', hex: '#1F181B', cls: 'bg-text', on: 'text-on-dark' },
+  { name: 'text-muted', hex: '#5E5256', cls: 'bg-text-muted', on: 'text-on-dark' },
+  { name: 'dark-bg', hex: '#672139', cls: 'bg-dark-bg', on: 'text-on-dark' },
+];
+
+const type = [
+  { token: 'display', cls: 'text-display md:text-display-lg', sample: 'Dentistry that feels calm', note: '40 → 64px · Fraunces 600' },
+  { token: 'h1', cls: 'text-h1 md:text-h1-lg', sample: 'Your first visit', note: '34 → 52px' },
+  { token: 'h2', cls: 'text-h2 md:text-h2-lg', sample: 'Care that looks after you', note: '28 → 44px' },
+  { token: 'h3', cls: 'text-h3 md:text-h3-lg', sample: 'Check-ups & hygiene', note: '21 → 26px' },
+  { token: 'h4', cls: 'text-h4 md:text-h4-lg', sample: 'Opening hours', note: '18 → 20px' },
+  { token: 'body-lg', cls: 'text-body-lg md:text-body-lg-dt font-sans font-normal', sample: 'A friendly practice in the heart of Hampton.', note: '17 → 19px · Inter' },
+  { token: 'body', cls: 'text-body font-sans font-normal', sample: 'Routine care that keeps problems small.', note: '16px — never smaller for body copy' },
+  { token: 'small', cls: 'text-small font-sans font-normal', sample: 'Last updated December 2026', note: '14px' },
+];
+
+const spacing = [1, 2, 3, 4, 6, 8, 12, 16, 20, 30].map((n) => ({ token: n, px: n * 4 }));
+
+const radii = [
+  { name: 'radius-sm', cls: 'rounded-sm', px: '12px' },
+  { name: 'radius-card', cls: 'rounded-card', px: '24px' },
+  { name: 'radius-band', cls: 'rounded-band', px: '48px' },
+  { name: 'radius-pill', cls: 'rounded-pill', px: 'full' },
+];
+
+const shadows = [
+  { name: 'shadow-subtle', cls: 'shadow-subtle' },
+  { name: 'shadow-card', cls: 'shadow-card' },
+  { name: 'shadow-float', cls: 'shadow-float' },
+  { name: 'shadow-header', cls: 'shadow-header' },
+];
+
+const insurers = ['Denplan', 'Bupa Dental', 'Simplyhealth', 'Cigna', 'AXA Health', 'Vitality', 'WPA'];
+---
+<PageLayout title="Styleguide" description="Internal design system review page." noindex>
+  <div data-pagefind-ignore>
+
+    <Section variant="bg" labelledby="sg-title" class="pt-10">
+      <Eyebrow>Internal</Eyebrow>
+      <h1 id="sg-title" class="mt-3 text-display md:text-display-lg">Styleguide</h1>
+      <p class="mt-5 max-w-prose text-body-lg md:text-body-lg-dt text-text-muted">
+        Every token and component in one place. This page is excluded from the
+        sitemap, from search indexing and from Pagefind.
+      </p>
+    </Section>
+
+    <!-- Colour -->
+    <Section variant="bg-alt" labelledby="sg-colour">
+      <Eyebrow>01</Eyebrow>
+      <h2 id="sg-colour" class="mt-3 text-h2 md:text-h2-lg">Colour</h2>
+      <ul class="mt-8 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
+        {colours.map((c) => (
+          <li class="overflow-hidden rounded-card bg-surface shadow-subtle">
+            <div class={`${c.cls} ${c.on} flex h-24 items-end p-3 text-small`}>{c.hex}</div>
+            <div class="p-3">
+              <p class="text-body font-medium">{c.name}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-6 max-w-prose text-small text-text-muted">
+        <strong class="text-text">border</strong> is decorative only — it fails contrast as an
+        input border, so inputs use <strong class="text-text">input-border</strong>.
+        Sage is reserved for trust marks and checkmarks.
+      </p>
+    </Section>
+
+    <!-- Type -->
+    <Section variant="bg" labelledby="sg-type">
+      <Eyebrow>02</Eyebrow>
+      <h2 id="sg-type" class="mt-3 text-h2 md:text-h2-lg">Typography</h2>
+      <p class="mt-4 text-body text-text-muted">Fraunces (display) + Inter (body). Both self-hosted.</p>
+      <ul class="mt-8 flex flex-col divide-y divide-border">
+        {type.map((t) => (
+          <li class="flex flex-col gap-2 py-6 md:flex-row md:items-baseline md:gap-8">
+            <div class="md:w-44 shrink-0">
+              <code class="text-small text-primary">{t.token}</code>
+              <p class="text-small text-text-muted">{t.note}</p>
+            </div>
+            <p class={t.cls}>{t.sample}</p>
+          </li>
+        ))}
+      </ul>
+    </Section>
+
+    <!-- Spacing / radius / shadow -->
+    <Section variant="bg-alt" labelledby="sg-space">
+      <Eyebrow>03</Eyebrow>
+      <h2 id="sg-space" class="mt-3 text-h2 md:text-h2-lg">Spacing, radius & shadow</h2>
+
+      <h3 class="mt-10 text-h3">Spacing — 4px base</h3>
+      <ul class="mt-4 flex flex-col gap-2">
+        {spacing.map((s) => (
+          <li class="flex items-center gap-4">
+            <code class="w-24 shrink-0 whitespace-nowrap text-small text-text-muted">{s.token} · {s.px}px</code>
+            <span class="block h-4 rounded-sm bg-primary" style={`width:${s.px}px`}></span>
+          </li>
+        ))}
+      </ul>
+
+      <h3 class="mt-12 text-h3">Radius</h3>
+      <ul class="mt-4 grid grid-cols-2 gap-4 md:grid-cols-4">
+        {radii.map((r) => (
+          <li>
+            <div class={`${r.cls} h-24 bg-primary-soft border border-primary/25`}></div>
+            <p class="mt-2 text-small"><code class="text-primary">{r.name}</code> · {r.px}</p>
+          </li>
+        ))}
+      </ul>
+
+      <h3 class="mt-12 text-h3">Shadow</h3>
+      <ul class="mt-4 grid grid-cols-2 gap-6 md:grid-cols-4">
+        {shadows.map((s) => (
+          <li>
+            <div class={`${s.cls} h-24 rounded-card bg-surface`}></div>
+            <p class="mt-3 text-small"><code class="text-primary">{s.name}</code></p>
+          </li>
+        ))}
+      </ul>
+    </Section>
+
+    <!-- Buttons & badges -->
+    <Section variant="bg" labelledby="sg-buttons">
+      <Eyebrow>04</Eyebrow>
+      <h2 id="sg-buttons" class="mt-3 text-h2 md:text-h2-lg">Buttons & badges</h2>
+
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <Button>Primary</Button>
+        <Button variant="secondary">Secondary</Button>
+        <Button variant="ghost">Ghost link</Button>
+        <Button size="lg">Primary large</Button>
+        <Button variant="secondary" size="lg">Secondary large</Button>
+      </div>
+
+      <div class="mt-6 flex flex-wrap items-center gap-3 rounded-card bg-dark-bg p-6" data-on-dark>
+        <Button variant="on-dark">On dark</Button>
+        <Badge variant="on-dark">On dark badge</Badge>
+      </div>
+
+      <div class="mt-6 flex flex-wrap items-center gap-3">
+        <Badge>Soft badge</Badge>
+        <Badge variant="check">Sage check badge</Badge>
+      </div>
+
+      <p class="mt-6 text-small text-text-muted">
+        All buttons are at least 44px tall. Tab through them to check the focus ring.
+      </p>
+    </Section>
+
+    <!-- Cards -->
+    <Section variant="bg-alt" labelledby="sg-cards">
+      <Eyebrow>05</Eyebrow>
+      <h2 id="sg-cards" class="mt-3 text-h2 md:text-h2-lg">Cards</h2>
+      <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+        <Card>
+          <h3 class="text-h3">Surface</h3>
+          <p class="mt-2 text-body text-text-muted">The default card with a soft shadow.</p>
+        </Card>
+        <Card variant="soft">
+          <h3 class="text-h3">Soft</h3>
+          <p class="mt-2 text-body text-text-muted">Primary-soft background, no shadow.</p>
+        </Card>
+        <Card variant="outline">
+          <h3 class="text-h3">Outline</h3>
+          <p class="mt-2 text-body text-text-muted">Decorative border, no shadow.</p>
+        </Card>
+        <Card href="/styleguide">
+          <h3 class="text-h3">Linked</h3>
+          <p class="mt-2 text-body text-text-muted">Lifts on hover. Hover and tab to it.</p>
+        </Card>
+      </div>
+    </Section>
+
+    <!-- Stats -->
+    <Section variant="dark" labelledby="sg-stats">
+      <Eyebrow tone="on-dark">06</Eyebrow>
+      <h2 id="sg-stats" class="mt-3 text-h2 md:text-h2-lg text-on-dark">Metrics row (dark band)</h2>
+      <div class="mt-10 grid grid-cols-2 gap-8 lg:grid-cols-4">
+        <StatItem tone="on-dark" value="24" label="Years in Hampton" />
+        <StatItem tone="on-dark" value="12k" label="Patients cared for" />
+        <StatItem tone="on-dark" value="4.9" label="Average rating" note="TODO(content)" />
+        <StatItem tone="on-dark" value="6" label="Same-day slots daily" />
+      </div>
+    </Section>
+
+    <!-- Logo loop -->
+    <Section variant="bg" labelledby="sg-loop">
+      <Eyebrow>07</Eyebrow>
+      <h2 id="sg-loop" class="mt-3 text-h2 md:text-h2-lg">Logo loop</h2>
+      <p class="mt-4 text-body text-text-muted">CSS only, no JavaScript. Frozen when reduced motion is on.</p>
+      <div class="mt-10"><LogoLoop label="Insurance we accept" items={insurers} /></div>
+    </Section>
+
+    <!-- Split section -->
+    <SplitSection
+      variant="bg-alt"
+      eyebrow="08"
+      title="Split section"
+      body="Media one side, copy the other. Set reverse to swap sides on alternating bands. Below is the media slot holding a placeholder."
+      cta={{ label: 'Example link', href: '/styleguide' }}
+      id="sg-split"
+    >
+      <div slot="media" class="grid aspect-[4/3] place-items-center rounded-card bg-primary-soft text-center">
+        <div class="p-6">
+          <p class="font-display text-h3 text-primary">PLACEHOLDER</p>
+          <p class="mt-2 text-small text-text-muted">Clinic photograph</p>
+        </div>
+      </div>
+    </SplitSection>
+
+    <!-- Form check -->
+    <Section variant="bg" labelledby="sg-form">
+      <Eyebrow>09</Eyebrow>
+      <h2 id="sg-form" class="mt-3 text-h2 md:text-h2-lg">Form fields</h2>
+      <div class="mt-8 grid max-w-xl gap-5">
+        <div>
+          <label for="sg-name" class="block text-body font-medium">Your name</label>
+          <input id="sg-name" name="name" type="text" class="mt-2 w-full" placeholder="Jane Okafor" />
+          <p class="mt-2 text-small text-text-muted">Visible label, helper text below the field.</p>
+        </div>
+        <div>
+          <label for="sg-reason" class="block text-body font-medium">Reason for visit</label>
+          <select id="sg-reason" name="reason" class="mt-2 w-full">
+            <option>Check-up</option>
+            <option>Pain or emergency</option>
+            <option>Cosmetic consultation</option>
+          </select>
+        </div>
+      </div>
+    </Section>
+
+    <CtaBand eyebrow="10" title="CTA band" body="The closing call-to-action, on the burgundy background." />
+  </div>
+</PageLayout>
