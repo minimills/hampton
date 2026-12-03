@@ -1,0 +1,28 @@
+---
+import type { AudienceIcon } from '../../config/home';
+
+/** Decorative line icons — aria-hidden, never the only label. */
+interface Props { name: AudienceIcon; class?: string }
+const { name, class: className = '' } = Astro.props;
+
+const paths: Record<AudienceIcon, string> = {
+  family: 'M7 10a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Zm10 0a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM3 19v-1a4 4 0 0 1 4-4h0a4 4 0 0 1 4 4v1m2 0v-1a4 4 0 0 1 4-4h0a4 4 0 0 1 4 4v1',
+  kids: 'M12 21a7 7 0 0 0 7-7V9a7 7 0 1 0-14 0v5a7 7 0 0 0 7 7Zm-3-11h.01M15 10h.01M9.5 15a3.5 3.5 0 0 0 5 0',
+  seniors: 'M10 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Zm-2 13v-5H6l2.4-6.2A2 2 0 0 1 10.3 8.5h.9a2 2 0 0 1 1.9 1.3L15 15h-2v6M18 21V9m0 0-2 2m2-2 2 2',
+  calm: 'M12 20.5s-7.5-4.6-7.5-9.8A4.2 4.2 0 0 1 12 8.3a4.2 4.2 0 0 1 7.5 2.4c0 5.2-7.5 9.8-7.5 9.8Z',
+  new: 'M12 4v16m-8-8h16',
+  emergency: 'M12 3 2.5 20h19L12 3Zm0 6v5m0 3h.01',
+};
+---
+<svg
+  class={`size-6 ${className}`}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.6"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+>
+  <path d={paths[name]} />
+</svg>

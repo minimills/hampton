@@ -10,7 +10,7 @@ interface Props {
 }
 const { label, items } = Astro.props;
 ---
-<div class="logo-loop">
+<div class="logo-loop max-w-full overflow-hidden">
   {label && (
     <p class="text-eyebrow md:text-eyebrow-lg uppercase text-text-muted text-center">{label}</p>
   )}
@@ -31,6 +31,7 @@ const { label, items } = Astro.props;
 <style>
   .logo-loop__viewport {
     display: flex;
+    max-width: 100%;
     gap: 3rem;
     overflow: hidden;
     /* Fade the strip out at both edges. */
@@ -46,6 +47,11 @@ const { label, items } = Astro.props;
     list-style: none;
     min-width: 100%;
     animation: logo-loop-scroll 38s linear infinite;
+  }
+  /* Pause on hover and while anything inside has keyboard focus. */
+  .logo-loop__viewport:hover .logo-loop__track,
+  .logo-loop__viewport:focus-within .logo-loop__track {
+    animation-play-state: paused;
   }
   .logo-loop__item {
     flex-shrink: 0;

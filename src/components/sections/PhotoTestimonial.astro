@@ -1,0 +1,42 @@
+---
+import { Picture } from 'astro:assets';
+import { TESTIMONIAL } from '../../config/home';
+import Button from '../ui/Button.astro';
+import photo from '../../assets/placeholders/testimonial.jpg';
+---
+<!-- Full-bleed: breaks out of the container, edge to edge. -->
+<section aria-labelledby="testimonial-title" class="relative isolate overflow-hidden bg-primary" data-on-dark>
+  <Picture
+    src={photo}
+    alt=""
+    widths={[600, 1000, 1600, 1800]}
+    sizes="100vw"
+    formats={['avif', 'webp']}
+    loading="lazy"
+    class="absolute inset-0 -z-10 size-full object-cover"
+  />
+
+  <!--
+    The quote sits over solid burgundy on the left and the photo stays
+    readable on the right, so contrast never depends on the photograph.
+  -->
+  <div
+    class="absolute inset-0 -z-10 bg-gradient-to-r from-primary from-40% via-primary/95 to-primary/70"
+    aria-hidden="true"
+  ></div>
+
+  <div class="container-site py-20 md:py-28 lg:py-36">
+    <blockquote class="reveal max-w-3xl">
+      <p id="testimonial-title" class="font-display text-h2 md:text-h2-lg text-on-dark">
+        “{TESTIMONIAL.quote}”
+      </p>
+      <footer class="mt-10 flex flex-wrap items-center gap-x-10 gap-y-6">
+        <div>
+          <p class="text-body font-medium text-on-dark">{TESTIMONIAL.name}</p>
+          <p class="mt-0.5 text-small text-on-dark/75">{TESTIMONIAL.context}</p>
+        </div>
+        <Button href="/about" variant="on-dark">Read patient stories</Button>
+      </footer>
+    </blockquote>
+  </div>
+</section>

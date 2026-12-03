@@ -1,0 +1,83 @@
+---
+import { Picture } from 'astro:assets';
+import Button from '../ui/Button.astro';
+import { SITE, BOOK_HREF } from '../../config/site';
+import dentist from '../../assets/placeholders/hero-dentist.jpg';
+---
+<section aria-labelledby="hero-title" class="bg-bg pb-14 pt-6 md:pb-20 md:pt-10">
+  <div class="container-site">
+    <div class="grid items-center gap-10 lg:min-h-[34rem] lg:grid-cols-[minmax(0,1fr)_minmax(0,34rem)] lg:gap-16">
+
+      <!-- Copy -->
+      <div class="max-w-xl">
+        <p class="inline-flex items-center gap-2 rounded-pill bg-surface px-3 py-1.5 text-small shadow-subtle">
+          <span class="size-1.5 rounded-pill bg-accent" aria-hidden="true"></span>
+          Accepting new patients this month
+        </p>
+
+        <h1 id="hero-title" class="mt-6 text-display md:text-display-lg">
+          Dentistry that<br class="hidden sm:inline" /> feels calm.
+        </h1>
+
+        <p class="mt-6 max-w-lg text-body-lg md:text-body-lg-dt text-text-muted">
+          Unhurried appointments, plain explanations and written costs before anything
+          starts — from routine check-ups to same-day emergencies.
+        </p>
+
+        <div class="mt-9 flex flex-wrap gap-3">
+          <Button href={BOOK_HREF} size="lg">Book a visit</Button>
+          <Button href={SITE.phoneHref} variant="secondary" size="lg">Call {SITE.phone}</Button>
+        </div>
+      </div>
+
+      <!-- Photo panel with mock cards: stacked below lg, floating from lg -->
+      <div class="relative lg:pb-0">
+        <!-- The panel anchors the cards so they never float in empty space. -->
+        <div class="relative overflow-hidden rounded-band bg-primary-soft">
+          <Picture
+            src={dentist}
+            alt="Placeholder: a dentist at the practice"
+            widths={[400, 640, 900]}
+            sizes="(min-width: 1024px) 544px, 92vw"
+            formats={['avif', 'webp']}
+            loading="eager"
+            fetchpriority="high"
+            class="aspect-[4/5] w-full object-cover sm:aspect-[5/4] lg:aspect-[4/5]"
+          />
+        </div>
+
+        <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:mt-0 lg:block">
+
+        <!-- Card 1 — upcoming visit -->
+        <div class="rounded-card bg-surface p-4 shadow-float lg:absolute lg:-left-10 lg:top-8 lg:w-[54%] lg:max-w-[17rem]">
+          <p class="text-eyebrow uppercase text-text-muted">Your next visit</p>
+          <p class="mt-1.5 font-display text-h3 text-text">Tuesday, 10:40</p>
+          <p class="mt-1 text-small text-text-muted">Check-up &amp; hygiene · 45 min</p>
+          <div class="mt-3 h-1.5 overflow-hidden rounded-pill bg-primary-soft">
+            <div class="h-full w-2/3 rounded-pill bg-primary"></div>
+          </div>
+        </div>
+
+        <!-- Card 2 — direct billing -->
+        <div class="rounded-card bg-surface p-4 shadow-float lg:absolute lg:-right-8 lg:top-1/2 lg:w-[48%] lg:max-w-[15rem]">
+          <p class="flex items-center gap-2 font-medium text-text">
+            <svg class="size-5 shrink-0 text-accent" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 10.5 8 14.5 16 5.5" />
+            </svg>
+            Direct billing
+          </p>
+          <p class="mt-1.5 text-small text-text-muted">We bill your plan, you pay the difference.</p>
+        </div>
+
+        <!-- Card 3 — who you'll see -->
+        <div class="rounded-card bg-surface px-4 py-3 shadow-float sm:col-span-2 lg:absolute lg:bottom-6 lg:-left-6 lg:col-span-1 lg:w-[64%] lg:max-w-[16rem]">
+          <p class="text-eyebrow uppercase text-text-muted">Who you'll see</p>
+          <p class="mt-1 text-body font-medium leading-snug text-text">TODO(content): dentist name</p>
+          <p class="text-small text-text-muted">Principal dentist</p>
+        </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

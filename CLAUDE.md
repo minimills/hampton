@@ -351,5 +351,19 @@ Section, Card, Badge, StatItem, SplitSection, LogoLoop, CtaBand, Container, Eyeb
 no console errors, no horizontal scroll at 375/768/1024/1440, and the contrast table
 in §4.8. Note TypeScript is pinned to v5 — `astro check` does not support TS 7 yet.
 
-**Not built yet:** home page sections 3–13 from §2, all inner pages, content
-collections, and the integration components beyond Analytics and StatusBadge.
+**Home page (complete):** all sections from §2 — hero with photo panel and three
+floating mock cards, direct-billing logo loop, numbered three-step process,
+two alternating service splits (one with a rounded image row), dark bento grid
+with the metrics row, full-bleed photo testimonial, audience card grid,
+first-visit table with sage ticks, closing CTA band. Switch the testimonial off
+with `HOME_FEATURES.photoTestimonial` in `src/config/home.ts`.
+
+**Use `<Picture>`, not `<Image>`**, wherever multiple formats are wanted:
+`formats` is a Picture prop and `<Image>` silently ignores it.
+
+**Scroll reveal is progressive enhancement.** Content is visible by default;
+`.has-js` is set before paint only when motion is welcome, and only then does
+`.reveal` start hidden. A JS failure must never blank a section.
+
+**Not built yet:** all inner pages, content collections, and the integration
+components beyond Analytics and StatusBadge.

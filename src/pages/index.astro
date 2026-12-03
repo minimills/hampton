@@ -1,50 +1,31 @@
 ---
 import PageLayout from '../layouts/PageLayout.astro';
 import Section from '../components/ui/Section.astro';
-import Eyebrow from '../components/ui/Eyebrow.astro';
-import Button from '../components/ui/Button.astro';
-import Badge from '../components/ui/Badge.astro';
-import CtaBand from '../components/ui/CtaBand.astro';
 import LogoLoop from '../components/ui/LogoLoop.astro';
-import { BOOK_HREF, SITE } from '../config/site';
-
-// TODO(content): placeholder copy — replace once the real content is in.
-const insurers = ['Denplan', 'Bupa Dental', 'Simplyhealth', 'Cigna', 'AXA Health', 'Vitality', 'WPA'];
+import CtaBand from '../components/ui/CtaBand.astro';
+import Hero from '../components/sections/Hero.astro';
+import ProcessSteps from '../components/sections/ProcessSteps.astro';
+import ServiceSplits from '../components/sections/ServiceSplits.astro';
+import BentoGrid from '../components/sections/BentoGrid.astro';
+import PhotoTestimonial from '../components/sections/PhotoTestimonial.astro';
+import AudienceGrid from '../components/sections/AudienceGrid.astro';
+import FirstVisitTable from '../components/sections/FirstVisitTable.astro';
+import { DIRECT_BILL_PLANS, HOME_FEATURES } from '../config/home';
 ---
 <PageLayout>
-  <!-- Hero -->
-  <Section variant="bg" labelledby="hero-title" class="pt-10 md:pt-16">
-    <div class="max-w-3xl">
-      <Badge variant="check">Accepting new patients this month</Badge>
-      <h1 id="hero-title" class="mt-5 text-display md:text-display-lg">
-        Dentistry that feels calm.
-      </h1>
-      <p class="mt-5 max-w-xl text-body-lg md:text-body-lg-dt text-text-muted">
-        {SITE.description}
-      </p>
-      <div class="mt-8 flex flex-wrap gap-3">
-        <Button href={BOOK_HREF} size="lg">Book a visit</Button>
-        <Button href={SITE.phoneHref} variant="secondary" size="lg">Call {SITE.phone}</Button>
-      </div>
-    </div>
+  <Hero />
+
+  <Section variant="bg-alt" class="py-12 md:py-16">
+    <LogoLoop label="Plans we direct-bill" items={[...DIRECT_BILL_PLANS]} />
   </Section>
 
-  <!-- Insurance strip -->
-  <Section variant="bg-alt">
-    <LogoLoop label="Insurance we accept" items={insurers} />
-  </Section>
+  <ProcessSteps />
+  <ServiceSplits />
+  <BentoGrid />
 
-  <!-- Build note -->
-  <Section variant="bg">
-    <Eyebrow>Foundation</Eyebrow>
-    <h2 class="mt-3 text-h2 md:text-h2-lg">The layout shell is in place.</h2>
-    <p class="mt-4 max-w-prose text-body-lg text-text-muted">
-      Header, dropdowns, mobile menu, footer and the component library are built.
-      The full home page sections come next. Review every token and component on the
-      styleguide page.
-    </p>
-    <Button href="/styleguide" variant="secondary" class="mt-7">Open the styleguide</Button>
-  </Section>
+  {HOME_FEATURES.photoTestimonial && <PhotoTestimonial />}
 
+  <AudienceGrid />
+  <FirstVisitTable />
   <CtaBand />
 </PageLayout>

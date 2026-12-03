@@ -9,7 +9,7 @@ import Button from '../ui/Button.astro';
   class="sticky top-0 z-[60] bg-bg/90 backdrop-blur transition-shadow duration-[--duration-standard] ease-[--ease-standard]"
 >
   <div class="container-site flex h-16 items-center justify-between gap-6 md:h-18">
-    <a href="/" class="font-display text-h3 font-semibold tracking-tight text-primary">
+    <a href="/" class="inline-flex min-h-11 shrink-0 items-center whitespace-nowrap font-display text-h4 font-semibold tracking-tight text-primary md:text-h3">
       {SITE.name}
     </a>
 
@@ -35,7 +35,7 @@ import Button from '../ui/Button.astro';
         href={SITE.phoneHref}
         class="hidden h-11 items-center rounded-pill px-3 text-body font-medium text-text hover:text-primary lg:inline-flex"
       >{SITE.phone}</a>
-      <Button href={BOOK_HREF} class="hidden lg:inline-flex">Book a visit</Button>
+      <span class="hidden lg:block"><Button href={BOOK_HREF}>Book a visit</Button></span>
 
       <button
         type="button"

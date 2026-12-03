@@ -7,14 +7,26 @@ interface Props {
   tone?: 'default' | 'on-dark';
 }
 const { value, label, note, tone = 'default' } = Astro.props;
+
+// A bare em dash reads as a rendering fault, so an unconfirmed figure is
+// shown as an explicit placeholder instead.
+const isPlaceholder = value.trim() === '—' || value.trim() === '';
 ---
 <div>
-  <p
-    class={`font-display text-display md:text-display-lg ${
-      tone === 'on-dark' ? 'text-on-dark' : 'text-primary'
-    }`}
-    style="font-variation-settings:'SOFT' 30,'WONK' 0"
-  >{value}</p>
+  {isPlaceholder ? (
+    <p
+      class={`inline-flex items-center rounded-sm border border-dashed px-3 py-2 font-display text-h3 ${
+        tone === 'on-dark' ? 'border-on-dark/40 text-on-dark/70' : 'border-primary/40 text-primary/70'
+      }`}
+    >Figure to confirm</p>
+  ) : (
+    <p
+      class={`font-display text-display md:text-display-lg ${
+        tone === 'on-dark' ? 'text-on-dark' : 'text-primary'
+      }`}
+      style="font-variation-settings:'SOFT' 30,'WONK' 0"
+    >{value}</p>
+  )}
   <p class={`mt-2 text-body font-medium ${tone === 'on-dark' ? 'text-on-dark' : 'text-text'}`}>{label}</p>
   {note && (
     <p class={`mt-1 text-small ${tone === 'on-dark' ? 'text-on-dark/70' : 'text-text-muted'}`}>{note}</p>
