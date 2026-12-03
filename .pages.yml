@@ -1,0 +1,202 @@
+# Pages CMS configuration — https://pagescms.org
+#
+# Open https://app.pagescms.org, sign in with GitHub, pick this repository and
+# you will get an editing screen for everything listed below. Saving writes a
+# commit to the repo, which rebuilds the site.
+#
+# Adding a field here? Add it to the matching JSON file too, or the site will
+# not see it.
+
+media:
+  input: public/uploads
+  output: /uploads
+  categories: [image]
+
+content:
+  # ---------------------------------------------------------------- Home page
+  - name: home
+    label: Home page
+    path: src/data/home.json
+    type: file
+    fields:
+      - name: hero
+        label: Hero
+        type: object
+        fields:
+          - { name: badge, label: Badge text, type: string }
+          - name: headingHtml
+            label: Headline
+            type: string
+            description: "The big headline. <br> starts a new line."
+          - { name: body, label: Intro paragraph, type: text }
+          - { name: primaryCta, label: Primary button, type: string }
+          - name: secondaryCta
+            label: Secondary button prefix
+            type: string
+            description: The phone number is added after this automatically.
+          - name: visitCard
+            label: "Card: next visit"
+            type: object
+            fields:
+              - { name: when, label: Day and time, type: string }
+              - { name: detail, label: Detail line, type: string }
+          - name: billingCard
+            label: "Card: direct billing"
+            type: object
+            fields:
+              - { name: title, label: Title, type: string }
+              - { name: body, label: Body, type: string }
+
+      - name: showPhotoTestimonial
+        label: Show the patient quote band
+        type: boolean
+        description: Turn off to remove the full-width quote section entirely.
+
+      - { name: directBillLabel, label: "Insurance strip: heading", type: string }
+      - name: directBillPlans
+        label: "Insurance strip: plan names"
+        type: string
+        list: true
+
+      - { name: processEyebrow, label: "Three steps: small label", type: string }
+      - { name: processTitle, label: "Three steps: heading", type: string }
+      - name: processSteps
+        label: "Three steps: the steps"
+        type: object
+        list: { min: 1, max: 5 }
+        fields:
+          - { name: title, label: Step title, type: string }
+          - { name: body, label: Step text, type: text }
+
+      - { name: bentoEyebrow, label: "Care tiles: small label", type: string }
+      - { name: bentoTitle, label: "Care tiles: heading", type: string }
+      - { name: bentoBody, label: "Care tiles: intro", type: text }
+      - name: bentoTiles
+        label: "Care tiles: the tiles"
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: body, label: Text, type: text }
+          - name: featured
+            label: Large tile
+            type: boolean
+            description: Only the first tile with this on becomes the large one.
+
+      - name: metrics
+        label: Numbers row
+        type: object
+        list: { min: 3, max: 3 }
+        fields:
+          - name: value
+            label: Number
+            type: string
+            description: Leave empty to show "Figure to confirm" instead of inventing one.
+          - { name: label, label: Label, type: string }
+          - { name: note, label: Small note underneath, type: string }
+
+      - name: testimonial
+        label: Patient quote
+        type: object
+        fields:
+          - { name: quote, label: Quote, type: text }
+          - { name: name, label: Patient name, type: string }
+          - { name: context, label: Context under the name, type: string }
+          - { name: ctaLabel, label: Button text, type: string }
+          - { name: ctaHref, label: Button link, type: string }
+
+      - { name: audienceEyebrow, label: "Who we look after: small label", type: string }
+      - { name: audienceTitle, label: "Who we look after: heading", type: string }
+      - name: audiences
+        label: "Who we look after: small cards"
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: body, label: Text, type: string }
+          - { name: href, label: Link, type: string }
+          - name: icon
+            label: Icon
+            type: select
+            options:
+              values: [family, kids, seniors, calm, new, emergency]
+      - name: audiencesWide
+        label: "Who we look after: wide cards"
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: body, label: Text, type: string }
+          - { name: href, label: Link, type: string }
+          - name: icon
+            label: Icon
+            type: select
+            options:
+              values: [family, kids, seniors, calm, new, emergency]
+
+      - { name: firstVisitTitle, label: "First visit: heading", type: string }
+      - { name: firstVisitBody, label: "First visit: intro", type: text }
+      - name: firstVisitRows
+        label: "First visit: what's included"
+        type: object
+        list: true
+        fields:
+          - { name: item, label: What's included, type: string }
+          - { name: detail, label: Detail on the right, type: string }
+
+      - { name: ctaEyebrow, label: "Closing band: small label", type: string }
+      - { name: ctaTitle, label: "Closing band: heading", type: string }
+      - { name: ctaBody, label: "Closing band: text", type: text }
+
+  # ------------------------------------------------------------ Site settings
+  - name: site
+    label: Clinic details
+    path: src/data/site.json
+    type: file
+    fields:
+      - { name: name, label: Practice name, type: string }
+      - { name: tagline, label: Tagline, type: string }
+      - name: description
+        label: Description for Google and social sharing
+        type: text
+      - name: url
+        label: Website address
+        type: string
+        description: The live domain, used for links in search results.
+      - { name: phone, label: Phone number as shown, type: string }
+      - name: phoneDial
+        label: Phone number for the call button
+        type: string
+        description: "International format, no spaces, e.g. +441234567890"
+      - { name: email, label: Email address, type: string }
+      - name: address
+        label: Address
+        type: object
+        fields:
+          - { name: line1, label: Street, type: string }
+          - { name: line2, label: Town, type: string }
+          - { name: postcode, label: Postcode, type: string }
+      - name: hours
+        label: Opening hours
+        type: object
+        list: true
+        fields:
+          - { name: days, label: Days, type: string }
+          - { name: time, label: Hours, type: string }
+      - name: social
+        label: Social links
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Name, type: string }
+          - { name: href, label: Link, type: string }
+      - name: announcement
+        label: Announcement bar
+        type: object
+        fields:
+          - { name: enabled, label: Show the bar, type: boolean }
+          - { name: message, label: Message, type: string }
+          - { name: linkLabel, label: Link text, type: string }
+      - name: footerFinePrint
+        label: Footer small print
+        type: text

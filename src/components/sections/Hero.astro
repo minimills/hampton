@@ -2,79 +2,79 @@
 import { Picture } from 'astro:assets';
 import Button from '../ui/Button.astro';
 import { SITE, BOOK_HREF } from '../../config/site';
-import dentist from '../../assets/placeholders/hero-dentist.jpg';
+import { HERO } from '../../config/home';
+import background from '../../assets/placeholders/hero-background.jpg';
 ---
-<section aria-labelledby="hero-title" class="bg-bg pb-14 pt-6 md:pb-20 md:pt-10">
-  <div class="container-site">
-    <div class="grid items-center gap-10 lg:min-h-[34rem] lg:grid-cols-[minmax(0,1fr)_minmax(0,34rem)] lg:gap-16">
+<section aria-labelledby="hero-title" class="relative isolate overflow-hidden bg-bg">
+  <!-- Full-bleed background image for the whole hero. -->
+  <Picture
+    src={background}
+    alt=""
+    widths={[768, 1280, 1920, 2400]}
+    sizes="100vw"
+    formats={['avif', 'webp']}
+    loading="eager"
+    fetchpriority="high"
+    class="absolute inset-0 -z-20 size-full object-cover"
+  />
 
-      <!-- Copy -->
+  <!--
+    Cream scrim: near-solid behind the copy, clearing toward the right so the
+    photograph shows. Text contrast never depends on the image.
+  -->
+  <div
+    class="absolute inset-0 -z-10 bg-gradient-to-b from-bg via-bg/95 to-bg/80 lg:bg-gradient-to-r lg:from-bg lg:from-45% lg:via-bg/92 lg:via-70% lg:to-bg/60"
+    aria-hidden="true"
+  ></div>
+
+  <div class="container-site">
+    <!-- Copy sits high in the band rather than centred in it. -->
+    <div class="grid items-start gap-10 pb-16 pt-8 md:pb-20 md:pt-10 lg:grid-cols-[minmax(0,34rem)_minmax(0,1fr)] lg:gap-16 lg:pb-24">
+
       <div class="max-w-xl">
         <p class="inline-flex items-center gap-2 rounded-pill bg-surface px-3 py-1.5 text-small shadow-subtle">
           <span class="size-1.5 rounded-pill bg-accent" aria-hidden="true"></span>
-          Accepting new patients this month
+          {HERO.badge}
         </p>
 
-        <h1 id="hero-title" class="mt-6 text-display md:text-display-lg">
-          Dentistry that<br class="hidden sm:inline" /> feels calm.
-        </h1>
+        <h1 id="hero-title" class="mt-6 text-display md:text-display-lg" set:html={HERO.headingHtml} />
 
         <p class="mt-6 max-w-lg text-body-lg md:text-body-lg-dt text-text-muted">
-          Unhurried appointments, plain explanations and written costs before anything
-          starts — from routine check-ups to same-day emergencies.
+          {HERO.body}
         </p>
 
         <div class="mt-9 flex flex-wrap gap-3">
-          <Button href={BOOK_HREF} size="lg">Book a visit</Button>
-          <Button href={SITE.phoneHref} variant="secondary" size="lg">Call {SITE.phone}</Button>
+          <Button href={BOOK_HREF} size="lg">{HERO.primaryCta}</Button>
+          <Button href={SITE.phoneHref} variant="secondary" size="lg">
+            {`${HERO.secondaryCta} ${SITE.phone}`}
+          </Button>
         </div>
       </div>
 
-      <!-- Photo panel with mock cards: stacked below lg, floating from lg -->
-      <div class="relative lg:pb-0">
-        <!-- The panel anchors the cards so they never float in empty space. -->
-        <div class="relative overflow-hidden rounded-band bg-primary-soft">
-          <Picture
-            src={dentist}
-            alt="Placeholder: a dentist at the practice"
-            widths={[400, 640, 900]}
-            sizes="(min-width: 1024px) 544px, 92vw"
-            formats={['avif', 'webp']}
-            loading="eager"
-            fetchpriority="high"
-            class="aspect-[4/5] w-full object-cover sm:aspect-[5/4] lg:aspect-[4/5]"
-          />
-        </div>
+      <!-- Mock cards: stacked below lg, floating over the background from lg. -->
+      <div class="relative lg:min-h-[26rem]">
+        <div class="grid gap-3 sm:grid-cols-2 lg:block">
 
-        <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:mt-0 lg:block">
-
-        <!-- Card 1 — upcoming visit -->
-        <div class="rounded-card bg-surface p-4 shadow-float lg:absolute lg:-left-10 lg:top-8 lg:w-[54%] lg:max-w-[17rem]">
-          <p class="text-eyebrow uppercase text-text-muted">Your next visit</p>
-          <p class="mt-1.5 font-display text-h3 text-text">Tuesday, 10:40</p>
-          <p class="mt-1 text-small text-text-muted">Check-up &amp; hygiene · 45 min</p>
-          <div class="mt-3 h-1.5 overflow-hidden rounded-pill bg-primary-soft">
-            <div class="h-full w-2/3 rounded-pill bg-primary"></div>
+          <!-- Upcoming visit -->
+          <div class="rounded-card bg-surface p-4 shadow-float lg:absolute lg:left-0 lg:top-4 lg:w-[72%] lg:max-w-[20rem]">
+            <p class="text-eyebrow uppercase text-text-muted">Your next visit</p>
+            <p class="mt-1.5 font-display text-h3 text-text">{HERO.visitCard.when}</p>
+            <p class="mt-1 text-small text-text-muted">{HERO.visitCard.detail}</p>
+            <div class="mt-3 h-1.5 overflow-hidden rounded-pill bg-primary-soft">
+              <div class="h-full w-2/3 rounded-pill bg-primary"></div>
+            </div>
           </div>
-        </div>
 
-        <!-- Card 2 — direct billing -->
-        <div class="rounded-card bg-surface p-4 shadow-float lg:absolute lg:-right-8 lg:top-1/2 lg:w-[48%] lg:max-w-[15rem]">
-          <p class="flex items-center gap-2 font-medium text-text">
-            <svg class="size-5 shrink-0 text-accent" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M4 10.5 8 14.5 16 5.5" />
-            </svg>
-            Direct billing
-          </p>
-          <p class="mt-1.5 text-small text-text-muted">We bill your plan, you pay the difference.</p>
-        </div>
-
-        <!-- Card 3 — who you'll see -->
-        <div class="rounded-card bg-surface px-4 py-3 shadow-float sm:col-span-2 lg:absolute lg:bottom-6 lg:-left-6 lg:col-span-1 lg:w-[64%] lg:max-w-[16rem]">
-          <p class="text-eyebrow uppercase text-text-muted">Who you'll see</p>
-          <p class="mt-1 text-body font-medium leading-snug text-text">TODO(content): dentist name</p>
-          <p class="text-small text-text-muted">Principal dentist</p>
-        </div>
+          <!-- Direct billing -->
+          <div class="rounded-card bg-surface p-4 shadow-float lg:absolute lg:right-0 lg:top-48 lg:w-[68%] lg:max-w-[17rem]">
+            <p class="flex items-center gap-2 font-medium text-text">
+              <svg class="size-5 shrink-0 text-accent" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 10.5 8 14.5 16 5.5" />
+              </svg>
+              {HERO.billingCard.title}
+            </p>
+            <p class="mt-1.5 text-small text-text-muted">{HERO.billingCard.body}</p>
+          </div>
 
         </div>
       </div>

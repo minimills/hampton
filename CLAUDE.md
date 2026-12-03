@@ -226,9 +226,28 @@ reference. We use flat surfaces + soft shadows instead.
 
 ---
 
-## 6. Content collections
+## 6. Editable content
 
-All editable text lives in `src/content/` so it can be changed without touching code.
+### 6a. Pages CMS (live)
+
+Editable copy lives in **JSON under `src/data/`**, described by **`.pages.yml`**
+at the repo root, and is edited at https://app.pagescms.org without touching code.
+
+- `src/data/site.json` — clinic name, tagline, description, phone (shown +
+  dialled), email, address, hours, social links, announcement bar (with an
+  on/off switch), footer small print.
+- `src/data/home.json` — every piece of home page copy, plus
+  `showPhotoTestimonial` to drop the quote band.
+
+`src/config/site.ts` and `src/config/home.ts` import that JSON and add types
+only. **Adding a CMS field means adding it to both `.pages.yml` and the JSON** —
+the validation to run is in the build log below. Navigation stays in code
+because it maps to real routes. `EDITING.md` is the guide written for the client.
+
+### 6b. Content collections (not built yet)
+
+Longer-form, repeating content will live in `src/content/` so it can be edited
+without code.
 
 ```
 src/content/
@@ -364,6 +383,22 @@ with `HOME_FEATURES.photoTestimonial` in `src/config/home.ts`.
 **Scroll reveal is progressive enhancement.** Content is visible by default;
 `.has-js` is set before paint only when motion is welcome, and only then does
 `.reveal` start hidden. A JS failure must never blank a section.
+
+**Hero (current form):** a full-bleed background image behind the whole band,
+a cream scrim (solid behind the copy, clearing to the right on desktop and
+downward on mobile), the copy block sitting high rather than centred, and two
+floating mock cards — next visit and direct billing. There is no inset photo
+panel. The scrim is what guarantees contrast: verified down to 4.60:1 for body
+copy even over a dark photograph, so swapping the placeholder cannot break it.
+
+**Pages CMS is wired.** Before claiming a CMS change works, run the
+field/JSON cross-check and the toggle test:
+`python3 -c "import yaml,json; cfg=yaml.safe_load(open('.pages.yml')); [print(c['name'], [f['name'] for f in c['fields'] if f['name'] not in json.load(open(c['path']))]) for c in cfg['content']]"`
+should print empty lists, and flipping `showPhotoTestimonial` /
+`announcement.enabled` must add or remove those sections from `dist/index.html`.
+
+**404 verified:** `/404` builds, returns HTTP 404, and renders with the full
+nav and footer.
 
 **Not built yet:** all inner pages, content collections, and the integration
 components beyond Analytics and StatusBadge.

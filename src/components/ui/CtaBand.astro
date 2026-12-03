@@ -2,6 +2,7 @@
 import Button from './Button.astro';
 import Eyebrow from './Eyebrow.astro';
 import { BOOK_HREF, SITE } from '../../config/site';
+import { HOME } from '../../config/home';
 
 /** Closing call-to-action band on the burgundy background. */
 interface Props {
@@ -10,9 +11,9 @@ interface Props {
   body?: string;
 }
 const {
-  eyebrow = 'Get started',
-  title = 'Ready when you are.',
-  body = 'Book a visit online, or call and speak to someone at the practice today.',
+  eyebrow = HOME.ctaEyebrow,
+  title = HOME.ctaTitle,
+  body = HOME.ctaBody,
 } = Astro.props;
 ---
 <section aria-labelledby="cta-band-title" data-on-dark class="bg-dark-bg text-on-dark rounded-t-band -mt-6 relative z-[1]">

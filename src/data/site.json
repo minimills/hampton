@@ -1,0 +1,30 @@
+{
+  "name": "Hampton Dental",
+  "tagline": "Calm, careful dentistry in the heart of Hampton.",
+  "description": "A friendly dental practice offering check-ups, hygiene, cosmetic treatment, Invisalign and same-day emergency care. Now accepting new patients.",
+  "url": "https://hamptondental.example",
+  "phone": "01234 567 890",
+  "phoneDial": "+441234567890",
+  "email": "hello@hamptondental.example",
+  "address": {
+    "line1": "14 Riverside Parade",
+    "line2": "Hampton",
+    "postcode": "TW12 2AB"
+  },
+  "hours": [
+    { "days": "Monday – Thursday", "time": "8:00 – 18:00" },
+    { "days": "Friday", "time": "8:00 – 17:00" },
+    { "days": "Saturday", "time": "9:00 – 13:00" },
+    { "days": "Sunday", "time": "Closed" }
+  ],
+  "social": [
+    { "label": "Instagram", "href": "https://instagram.com/" },
+    { "label": "Facebook", "href": "https://facebook.com/" }
+  ],
+  "announcement": {
+    "enabled": true,
+    "message": "Now accepting new patients",
+    "linkLabel": "Book a first visit"
+  },
+  "footerFinePrint": "TODO(content): regulatory fine print goes here — practice registration number, regulator, and the complaints procedure line."
+}

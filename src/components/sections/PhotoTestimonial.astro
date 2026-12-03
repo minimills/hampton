@@ -35,7 +35,7 @@ import photo from '../../assets/placeholders/testimonial.jpg';
           <p class="text-body font-medium text-on-dark">{TESTIMONIAL.name}</p>
           <p class="mt-0.5 text-small text-on-dark/75">{TESTIMONIAL.context}</p>
         </div>
-        <Button href="/about" variant="on-dark">Read patient stories</Button>
+        <Button href={TESTIMONIAL.ctaHref} variant="on-dark">{TESTIMONIAL.ctaLabel}</Button>
       </footer>
     </blockquote>
   </div>

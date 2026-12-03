@@ -3,15 +3,15 @@ import { Picture } from 'astro:assets';
 import Section from '../ui/Section.astro';
 import Eyebrow from '../ui/Eyebrow.astro';
 import Button from '../ui/Button.astro';
-import { PROCESS_STEPS } from '../../config/home';
+import { PROCESS_STEPS, HOME } from '../../config/home';
 import { BOOK_HREF } from '../../config/site';
 import process from '../../assets/placeholders/process.jpg';
 ---
 <Section variant="bg" labelledby="process-title">
   <div class="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
     <div class="reveal lg:order-2">
-      <Eyebrow>How it works</Eyebrow>
-      <h2 id="process-title" class="mt-3 text-h2 md:text-h2-lg">Three steps, no surprises</h2>
+      <Eyebrow>{HOME.processEyebrow}</Eyebrow>
+      <h2 id="process-title" class="mt-3 text-h2 md:text-h2-lg">{HOME.processTitle}</h2>
 
       <ol class="mt-10 flex flex-col">
         {PROCESS_STEPS.map((step, i) => (
