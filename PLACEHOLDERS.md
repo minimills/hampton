@@ -1,6 +1,6 @@
 # Placeholder assets
 
-Every image in `src/assets/placeholders/` is a generated tile that reads
+Every image in `src/assets/uploads/` is a generated tile that reads
 **PLACEHOLDER** with its intended subject. None is a real photograph, and no
 stock photo of a real person is presented as our team (CLAUDE.md §7).
 
@@ -24,10 +24,17 @@ Copy marked `TODO(content)` lives in `src/data/site.json` and
 `src/data/home.json` (editable in Pages CMS — see `EDITING.md`) — clinic name, phone, address, hours, dentist name,
 testimonial attribution and the three metric figures.
 
-## Replacing the hero background
+## Replacing photographs
 
-It sits behind the whole hero band, so it needs to be wide and quiet in the
-left half where the headline sits. Drop the new file in at
-`src/assets/placeholders/hero-background.jpg` (or change the import in
-`src/components/sections/Hero.astro`). The cream scrim keeps the copy readable
-over a light or a dark photograph, so no contrast rework is needed.
+**Every image is now editable in Pages CMS** — upload in the image field and
+Astro still resizes it and converts it to AVIF/WebP, because the media folder
+is `src/assets/uploads` rather than `public/`. Uploading a large photo straight
+from a camera is fine.
+
+The hero background sits behind the whole band, so it wants to be wide and
+quiet on the left where the headline sits. The cream scrim keeps copy readable
+over a light or dark photograph (verified to 4.60:1), so no contrast rework is
+needed whatever is uploaded.
+
+Fill in the matching "photo description" field for accessibility. The hero and
+quote backgrounds are decorative and should be left empty.

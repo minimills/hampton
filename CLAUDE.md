@@ -233,16 +233,30 @@ reference. We use flat surfaces + soft shadows instead.
 Editable copy lives in **JSON under `src/data/`**, described by **`.pages.yml`**
 at the repo root, and is edited at https://app.pagescms.org without touching code.
 
-- `src/data/site.json` — clinic name, tagline, description, phone (shown +
-  dialled), email, address, hours, social links, announcement bar (with an
-  on/off switch), footer small print.
-- `src/data/home.json` — every piece of home page copy, plus
-  `showPhotoTestimonial` to drop the quote band.
+**Everything on the built site is CMS-editable** — copy, images, navigation,
+footer links and the 404 page.
+
+- `src/data/site.json` — clinic details, Book button label, announcement bar,
+  **main menu and dropdowns**, footer columns, footer legal row, small print,
+  and the 404 page copy.
+- `src/data/home.json` — every home page section including **every image**,
+  plus `showPhotoTestimonial` to drop the quote band.
 
 `src/config/site.ts` and `src/config/home.ts` import that JSON and add types
-only. **Adding a CMS field means adding it to both `.pages.yml` and the JSON** —
-the validation to run is in the build log below. Navigation stays in code
-because it maps to real routes. `EDITING.md` is the guide written for the client.
+only. Nothing user-facing may be hard-coded in a component.
+
+**Images: media folder is `src/assets/uploads`, never `public/`.** The CMS
+stores a path like `/src/assets/uploads/photo.jpg`, and
+`src/components/ui/CmsImage.astro` resolves it with `import.meta.glob` so an
+uploaded photo still goes through `astro:assets` (AVIF/WebP, responsive
+widths, explicit dimensions). A path under `public/` would ship unoptimised.
+`CmsImage` renders nothing if the file is missing, so a deleted image cannot
+break a page. Every image field has a paired `imageAlt` field.
+
+**Adding a CMS field means adding it to both `.pages.yml` and the JSON.**
+Run `python3 scripts/validate-cms.py` — it walks both sides recursively and
+fails on a field missing from either, a list/object mismatch, or an image path
+outside the media folder. `EDITING.md` is the guide written for the client.
 
 ### 6b. Content collections (not built yet)
 
@@ -267,7 +281,7 @@ automatically creates `/services/<slug>` and adds it to the Services index and n
 
 Until real photography arrives, every photo is a generated placeholder that **visibly
 says so** — a cream/maroon tile with the word `PLACEHOLDER` and the intended subject,
-in `public/placeholders/`, listed in `PLACEHOLDERS.md`. Never ship a stock photo of a
+in `src/assets/uploads/` (the CMS media folder), listed in `PLACEHOLDERS.md`. Never ship a stock photo of a
 real person as if it were our team. Alt text begins `Placeholder: …`.
 
 ---
@@ -346,7 +360,8 @@ hampton/
 4. Mobile-first. Build the 375px layout, then enhance upward.
 5. Minimal JS. Prefer CSS. New islands need a justification.
 6. Accessibility rules in §4.8 are not optional.
-7. Editable copy belongs in `src/content/`, not hard-coded in components.
+7. Editable copy and images belong in `src/data/` (CMS), never hard-coded in a
+   component. Longer repeating content will move to `src/content/`.
 8. Every integration must degrade gracefully; the site must build with all of them off.
 9. No booking page or `/book` route until that step is explicitly started.
 10. Run `npm run build` before claiming anything is done, and report failures honestly.
@@ -391,11 +406,11 @@ floating mock cards — next visit and direct billing. There is no inset photo
 panel. The scrim is what guarantees contrast: verified down to 4.60:1 for body
 copy even over a dark photograph, so swapping the placeholder cannot break it.
 
-**Pages CMS is wired.** Before claiming a CMS change works, run the
-field/JSON cross-check and the toggle test:
-`python3 -c "import yaml,json; cfg=yaml.safe_load(open('.pages.yml')); [print(c['name'], [f['name'] for f in c['fields'] if f['name'] not in json.load(open(c['path']))]) for c in cfg['content']]"`
-should print empty lists, and flipping `showPhotoTestimonial` /
-`announcement.enabled` must add or remove those sections from `dist/index.html`.
+**Pages CMS is wired.** Before claiming a CMS change works:
+`python3 scripts/validate-cms.py` must pass; flipping `showPhotoTestimonial` /
+`announcement.enabled` must add or remove those sections from
+`dist/index.html`; and an image swapped in `src/data/home.json` must produce
+AVIF variants under `dist/_astro/` (proof it stayed in the asset pipeline).
 
 **404 verified:** `/404` builds, returns HTTP 404, and renders with the full
 nav and footer.

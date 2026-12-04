@@ -12,19 +12,204 @@
     "postcode": "TW12 2AB"
   },
   "hours": [
-    { "days": "Monday – Thursday", "time": "8:00 – 18:00" },
-    { "days": "Friday", "time": "8:00 – 17:00" },
-    { "days": "Saturday", "time": "9:00 – 13:00" },
-    { "days": "Sunday", "time": "Closed" }
+    {
+      "days": "Monday – Thursday",
+      "time": "8:00 – 18:00"
+    },
+    {
+      "days": "Friday",
+      "time": "8:00 – 17:00"
+    },
+    {
+      "days": "Saturday",
+      "time": "9:00 – 13:00"
+    },
+    {
+      "days": "Sunday",
+      "time": "Closed"
+    }
   ],
   "social": [
-    { "label": "Instagram", "href": "https://instagram.com/" },
-    { "label": "Facebook", "href": "https://facebook.com/" }
+    {
+      "label": "Instagram",
+      "href": "https://instagram.com/"
+    },
+    {
+      "label": "Facebook",
+      "href": "https://facebook.com/"
+    }
   ],
   "announcement": {
     "enabled": true,
     "message": "Now accepting new patients",
     "linkLabel": "Book a first visit"
   },
-  "footerFinePrint": "TODO(content): regulatory fine print goes here — practice registration number, regulator, and the complaints procedure line."
+  "footerFinePrint": "TODO(content): regulatory fine print goes here — practice registration number, regulator, and the complaints procedure line.",
+  "nav": [
+    {
+      "label": "Services",
+      "href": "/services",
+      "children": [
+        {
+          "label": "Check-ups & Hygiene",
+          "href": "/services/check-ups-and-hygiene",
+          "description": "Routine care that keeps problems small."
+        },
+        {
+          "label": "Cosmetic Dentistry",
+          "href": "/services/cosmetic-dentistry",
+          "description": "Whitening, veneers and bonding."
+        },
+        {
+          "label": "Invisalign & Braces",
+          "href": "/services/invisalign-and-braces",
+          "description": "Straightening for adults and teens."
+        },
+        {
+          "label": "Dental Implants",
+          "href": "/services/dental-implants",
+          "description": "Replacing missing teeth for good."
+        },
+        {
+          "label": "Emergency Care",
+          "href": "/emergency",
+          "description": "Same-day relief when it hurts."
+        },
+        {
+          "label": "View all services",
+          "href": "/services",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "label": "Patients",
+      "href": "/new-patients",
+      "children": [
+        {
+          "label": "New Patients",
+          "href": "/new-patients",
+          "description": "What your first visit looks like."
+        },
+        {
+          "label": "Insurance & Billing",
+          "href": "/insurance",
+          "description": "Plans we accept and what things cost."
+        },
+        {
+          "label": "FAQ",
+          "href": "/faq",
+          "description": "Answers to the usual questions."
+        }
+      ]
+    },
+    {
+      "label": "About",
+      "href": "/about",
+      "children": [
+        {
+          "label": "About the practice",
+          "href": "/about",
+          "description": "Who we are and how we work."
+        },
+        {
+          "label": "Our Team",
+          "href": "/team",
+          "description": "Meet the dentists and hygienists."
+        }
+      ]
+    },
+    {
+      "label": "Contact",
+      "href": "/contact",
+      "children": []
+    }
+  ],
+  "bookLabel": "Book a visit",
+  "footerColumns": [
+    {
+      "title": "Services",
+      "links": [
+        {
+          "label": "Check-ups & Hygiene",
+          "href": "/services/check-ups-and-hygiene"
+        },
+        {
+          "label": "Cosmetic Dentistry",
+          "href": "/services/cosmetic-dentistry"
+        },
+        {
+          "label": "Invisalign & Braces",
+          "href": "/services/invisalign-and-braces"
+        },
+        {
+          "label": "Dental Implants",
+          "href": "/services/dental-implants"
+        },
+        {
+          "label": "All services",
+          "href": "/services"
+        }
+      ]
+    },
+    {
+      "title": "Patients",
+      "links": [
+        {
+          "label": "New Patients",
+          "href": "/new-patients"
+        },
+        {
+          "label": "Insurance & Billing",
+          "href": "/insurance"
+        },
+        {
+          "label": "Emergency Care",
+          "href": "/emergency"
+        },
+        {
+          "label": "FAQ",
+          "href": "/faq"
+        }
+      ]
+    },
+    {
+      "title": "Clinic",
+      "links": [
+        {
+          "label": "About",
+          "href": "/about"
+        },
+        {
+          "label": "Our Team",
+          "href": "/team"
+        },
+        {
+          "label": "Search",
+          "href": "/search"
+        }
+      ]
+    }
+  ],
+  "footerLegalLinks": [
+    {
+      "label": "Privacy Policy",
+      "href": "/privacy"
+    },
+    {
+      "label": "Accessibility",
+      "href": "/faq"
+    },
+    {
+      "label": "Complaints",
+      "href": "/contact"
+    }
+  ],
+  "notFound": {
+    "eyebrow": "Error 404",
+    "title": "We couldn't find that page.",
+    "body": "It may have moved. Try the main menu, or get in touch and we'll point you the right way.",
+    "homeLabel": "Back to home",
+    "contactLabel": "Contact the practice"
+  }
 }

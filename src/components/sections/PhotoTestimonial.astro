@@ -1,18 +1,15 @@
 ---
-import { Picture } from 'astro:assets';
+import CmsImage from '../ui/CmsImage.astro';
 import { TESTIMONIAL } from '../../config/home';
 import Button from '../ui/Button.astro';
-import photo from '../../assets/placeholders/testimonial.jpg';
 ---
 <!-- Full-bleed: breaks out of the container, edge to edge. -->
 <section aria-labelledby="testimonial-title" class="relative isolate overflow-hidden bg-primary" data-on-dark>
-  <Picture
-    src={photo}
-    alt=""
+  <CmsImage
+    src={TESTIMONIAL.image}
+    alt={TESTIMONIAL.imageAlt}
     widths={[600, 1000, 1600, 1800]}
     sizes="100vw"
-    formats={['avif', 'webp']}
-    loading="lazy"
     class="absolute inset-0 -z-10 size-full object-cover"
   />
 

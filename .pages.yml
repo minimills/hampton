@@ -1,15 +1,18 @@
 # Pages CMS configuration — https://pagescms.org
 #
-# Open https://app.pagescms.org, sign in with GitHub, pick this repository and
-# you will get an editing screen for everything listed below. Saving writes a
-# commit to the repo, which rebuilds the site.
+# Sign in at https://app.pagescms.org with GitHub, pick this repository, and
+# every field below becomes editable. Saving writes a commit and the site
+# rebuilds.
+#
+# Images are stored in src/assets/uploads so Astro can still convert and resize
+# them. Upload through the CMS and they stay fast.
 #
 # Adding a field here? Add it to the matching JSON file too, or the site will
 # not see it.
 
 media:
-  input: public/uploads
-  output: /uploads
+  input: src/assets/uploads
+  output: /src/assets/uploads
   categories: [image]
 
 content:
@@ -34,6 +37,14 @@ content:
             label: Secondary button prefix
             type: string
             description: The phone number is added after this automatically.
+          - name: image
+            label: Background photo
+            type: image
+            description: Sits behind the whole hero. Wide and calm works best.
+          - name: imageAlt
+            label: Background photo description
+            type: string
+            description: Leave empty — this photo is decorative.
           - name: visitCard
             label: "Card: next visit"
             type: object
@@ -58,35 +69,81 @@ content:
         type: string
         list: true
 
-      - { name: processEyebrow, label: "Three steps: small label", type: string }
-      - { name: processTitle, label: "Three steps: heading", type: string }
-      - name: processSteps
-        label: "Three steps: the steps"
+      - name: process
+        label: Three steps
         type: object
-        list: { min: 1, max: 5 }
         fields:
-          - { name: title, label: Step title, type: string }
-          - { name: body, label: Step text, type: text }
+          - { name: eyebrow, label: Small label, type: string }
+          - { name: title, label: Heading, type: string }
+          - name: steps
+            label: The steps
+            type: object
+            list: { min: 1, max: 5 }
+            fields:
+              - { name: title, label: Step title, type: string }
+              - { name: body, label: Step text, type: text }
+          - { name: ctaLabel, label: Button text, type: string, description: Leave empty to hide the button. }
+          - { name: image, label: Photo, type: image }
+          - { name: imageAlt, label: Photo description, type: string, description: Describe the photo for screen readers. }
 
-      - { name: bentoEyebrow, label: "Care tiles: small label", type: string }
-      - { name: bentoTitle, label: "Care tiles: heading", type: string }
-      - { name: bentoBody, label: "Care tiles: intro", type: text }
-      - name: bentoTiles
-        label: "Care tiles: the tiles"
+      - name: splitOne
+        label: "Service section 1"
         type: object
-        list: true
         fields:
-          - { name: title, label: Title, type: string }
+          - { name: eyebrow, label: Small label, type: string }
+          - { name: title, label: Heading, type: string }
           - { name: body, label: Text, type: text }
-          - name: featured
-            label: Large tile
-            type: boolean
-            description: Only the first tile with this on becomes the large one.
+          - name: badges
+            label: Tick points
+            type: string
+            list: true
+          - { name: ctaLabel, label: Button text, type: string, description: Leave empty to hide the button. }
+          - { name: ctaHref, label: Button link, type: string }
+          - { name: image, label: Photo, type: image }
+          - { name: imageAlt, label: Photo description, type: string }
+
+      - name: splitTwo
+        label: "Service section 2"
+        type: object
+        fields:
+          - { name: eyebrow, label: Small label, type: string }
+          - { name: title, label: Heading, type: string }
+          - { name: body, label: Text, type: text }
+          - { name: ctaLabel, label: Button text, type: string, description: Leave empty to hide the button. }
+          - { name: ctaHref, label: Button link, type: string }
+          - name: images
+            label: Photo row
+            type: object
+            list: true
+            fields:
+              - { name: image, label: Photo, type: image }
+              - { name: imageAlt, label: Photo description, type: string }
+
+      - name: bento
+        label: Care tiles
+        type: object
+        fields:
+          - { name: eyebrow, label: Small label, type: string }
+          - { name: title, label: Heading, type: string }
+          - { name: body, label: Intro, type: text }
+          - name: tiles
+            label: The tiles
+            type: object
+            list: true
+            fields:
+              - { name: title, label: Title, type: string }
+              - { name: body, label: Text, type: text }
+              - name: featured
+                label: Large tile
+                type: boolean
+                description: Only the first tile with this switched on becomes the large one.
+          - { name: featuredImage, label: Photo for the large tile, type: image }
+          - { name: featuredImageAlt, label: Photo description, type: string }
 
       - name: metrics
         label: Numbers row
         type: object
-        list: { min: 3, max: 3 }
+        list: true
         fields:
           - name: value
             label: Number
@@ -104,6 +161,11 @@ content:
           - { name: context, label: Context under the name, type: string }
           - { name: ctaLabel, label: Button text, type: string }
           - { name: ctaHref, label: Button link, type: string }
+          - name: image
+            label: Background photo
+            type: image
+            description: A burgundy wash is laid over this so the quote stays readable.
+          - { name: imageAlt, label: Background photo description, type: string, description: Leave empty — decorative. }
 
       - { name: audienceEyebrow, label: "Who we look after: small label", type: string }
       - { name: audienceTitle, label: "Who we look after: heading", type: string }
@@ -156,9 +218,7 @@ content:
     fields:
       - { name: name, label: Practice name, type: string }
       - { name: tagline, label: Tagline, type: string }
-      - name: description
-        label: Description for Google and social sharing
-        type: text
+      - { name: description, label: Description for Google and social sharing, type: text }
       - name: url
         label: Website address
         type: string
@@ -169,6 +229,7 @@ content:
         type: string
         description: "International format, no spaces, e.g. +441234567890"
       - { name: email, label: Email address, type: string }
+      - { name: bookLabel, label: "Book button text", type: string }
       - name: address
         label: Address
         type: object
@@ -197,6 +258,56 @@ content:
           - { name: enabled, label: Show the bar, type: boolean }
           - { name: message, label: Message, type: string }
           - { name: linkLabel, label: Link text, type: string }
-      - name: footerFinePrint
-        label: Footer small print
-        type: text
+
+      - name: nav
+        label: Main menu
+        type: object
+        list: true
+        description: >
+          Links must point at pages that exist. Leave the dropdown empty for a
+          plain link.
+        fields:
+          - { name: label, label: Menu item, type: string }
+          - { name: href, label: Link, type: string }
+          - name: children
+            label: Dropdown items
+            type: object
+            list: true
+            fields:
+              - { name: label, label: Item, type: string }
+              - { name: href, label: Link, type: string }
+              - { name: description, label: Short line underneath, type: string }
+
+      - name: footerColumns
+        label: Footer link columns
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Column heading, type: string }
+          - name: links
+            label: Links
+            type: object
+            list: true
+            fields:
+              - { name: label, label: Link text, type: string }
+              - { name: href, label: Link, type: string }
+
+      - name: footerLegalLinks
+        label: Footer bottom row links
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Link text, type: string }
+          - { name: href, label: Link, type: string }
+
+      - { name: footerFinePrint, label: Footer small print, type: text }
+
+      - name: notFound
+        label: "\"Page not found\" page"
+        type: object
+        fields:
+          - { name: eyebrow, label: Small label, type: string }
+          - { name: title, label: Heading, type: string }
+          - { name: body, label: Text, type: text }
+          - { name: homeLabel, label: "Button: back to home", type: string }
+          - { name: contactLabel, label: "Button: contact", type: string }
