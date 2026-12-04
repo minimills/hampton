@@ -5,6 +5,7 @@
     "body": "Unhurried appointments, plain explanations and written costs before anything starts — from routine check-ups to same-day emergencies.",
     "primaryCta": "Book a visit",
     "secondaryCta": "Call",
+    "image": "/src/assets/uploads/pexels-tima-miroshnichenko-8727478.jpg",
     "visitCard": {
       "when": "Tuesday, 10:40",
       "detail": "Check-up & hygiene · 45 min"
@@ -12,9 +13,7 @@
     "billingCard": {
       "title": "Direct billing",
       "body": "We bill your plan, you pay the difference."
-    },
-    "image": "/src/assets/uploads/hero-background.jpg",
-    "imageAlt": ""
+    }
   },
   "showPhotoTestimonial": true,
   "directBillLabel": "Plans we direct-bill",
@@ -114,17 +113,14 @@
   },
   "metrics": [
     {
-      "value": "",
       "label": "Years caring for Hampton",
       "note": "TODO(content): confirm the year the practice opened"
     },
     {
-      "value": "",
       "label": "Registered patients",
       "note": "TODO(content): confirm the current patient list size"
     },
     {
-      "value": "",
       "label": "Average patient rating",
       "note": "TODO(content): confirm from the live review platform"
     }
@@ -135,8 +131,7 @@
     "context": "TODO(content): patient context",
     "ctaLabel": "Read patient stories",
     "ctaHref": "/about",
-    "image": "/src/assets/uploads/testimonial.jpg",
-    "imageAlt": ""
+    "image": "/src/assets/uploads/testimonial.jpg"
   },
   "audienceEyebrow": "Who we look after",
   "audienceTitle": "Care shaped around who you are",
